@@ -1,0 +1,46 @@
+# DCC 1.3.1 – Home Assistant OS (Raspberry Pi 5)
+
+## Aktualisieren
+1. Bestehende DCC 1.3.0 sichern; vorherige ZIP behalten.
+2. DCC-App stoppen.
+3. ZIP entpacken und den vollständigen Ordner **dvr_control_center** in der bereits funktionierenden Samba-Freigabe **local_apps** in den bisherigen gleichnamigen App-Ordner kopieren/ersetzen. Keine zweite App anlegen, nicht deinstallieren, /data nicht löschen.
+4. App-Store aktualisieren (Menü → nach Updates suchen), DCC 1.3.1 aktualisieren bzw. neu erstellen, falls angezeigt.
+5. App starten, Log kontrollieren und bisherige HTTP-Adresse öffnen. Bei Bedarf Browser hart neu laden.
+6. Testprotokoll.html lokal öffnen oder TESTPROTOKOLL.md verwenden.
+
+App-ID/slug, Port 8080, HA-Optionen und Layoutformat bleiben gleich. Namen und Reihenfolge liegen weiter in /data/dcc_layout.json. Die alten Optionen jpeg_width und jpeg_fps bleiben aus Kompatibilitätsgründen erhalten; der reguläre Browserplayer nutzt sie nicht mehr. Keine Änderung der Receiver-Uhr, Aufnahmepläne oder sonstiger Receiver-Einstellungen. Nur lokaler Betrieb. HTTP ohne TLS nur im vertrauenswürdigen LAN/VPN, keine Portweiterleitung. Das Paket enthält nur Code und Dokumentation, keine Kamerabilder oder Zugangsdaten. Docker-Build benötigt wie bisher Netzwerkzugriff auf Basisimage und Paketrepository.
+
+## Live und Wiedergabe: H.264 / fragmentiertes MP4
+| Profil | Quelle Live | Ausgabe (max.) | Kodierung |
+|---|---|---|---|
+| HD | Stream 0 | 1920 × 1080 | H.264-Stream-Copy möglich; HEVC → H.264, VBV-Ziel 850 kbit/s |
+| SD | Stream 1 | 640 × 360 | H.264-Stream-Copy möglich; sonst H.264, Ziel 180 kbit/s |
+| Datenspar | Stream 1 | 480 × 270, max. 2 fps Live | H.264, VBV-Ziel 12 kbit/s Live / 45 kbit/s Archiv |
+
+Grenzen sind Zielwerte der Neukodierung, keine garantierten Netzwerkraten. Native H.264-Copy übernimmt Receiver-Bitrate und Bildrate. Aufzeichnungen verwenden wie bisher die Originalquelle vom Receiver; bei SD und Datenspar wird auf dem Pi reduziert. Aufzeichnungs-FPS werden dabei erhalten, damit Position und Dauer nicht verfälscht werden. Kein Hochskalieren und kein automatischer Wechsel zu HEVC/JPEG; JPEG bleibt als Momentaufnahme verfügbar. HD-Transkodierung benötigt deutlich mehr CPU als Stream Copy. CPU, Temperatur und Stabilität am Pi praktisch prüfen. Wenn ein Browser H.264-MP4/MSE nicht unterstützt, wird eine Fehlermeldung angezeigt. Keine versteckte Fallback-Schleife.
+
+Live: 4/8-Übersicht startet in SD, Einzelansicht in HD. Profil je Kamera manuell ändern; Übersicht-Auswahl setzt alle sichtbaren Kameras auf das Profil. Beim Ansichtswechsel gelten die jeweiligen Standardprofile erneut. Kamerawechsel nur einzeln, Bild speichern, digitaler Zoom einzeln. Gleiches Kamera-/Qualitätsprofil wird von allen Browsern gemeinsam genutzt. Keine regelmäßigen harten Sprünge an die Livekante mehr; die Wiedergabe startet nach kurzem Vorpuffer (ca. 2 s, Sparprofil 4 s). Bei stärkerem Rückstand langsames Aufholen (1,05×); bei verlorenem Serverfragment muss eine neue Sitzung geöffnet werden. Keine Ende-zu-Ende-Latenzgarantie.
+
+## Aufzeichnungen
+- Kamera, Datum und Aufzeichnung wählen. Neueste Einträge oben; Vorherige = ältere, Nächste = neuere Aufnahme. Auto-Weiter läuft chronologisch bis zum letzten Eintrag desselben Tages und derselben Kamera. Kein Weiterlaufen nach Fehler, manuellem Stopp oder Sicherheitslimit.
+- Direkte fMP4-Wiedergabe ohne vollständigen Download. HD, SD oder Datenspar vor dem Start wählen. Pause bis 30 s bei begrenztem Puffer; bei längerer Pause neue Receiver-Sitzung, Standbild bleibt bis zum ersten neuen Bild sichtbar.
+- Springen innerhalb des Browserpuffers sofort; außerhalb neue Sitzung ab nächstem decodierbaren Schlüsselbild. Bildrate automatisch; FPS optional manuell. Keine framegenaue Garantie bei Lücken/variabler Bildrate.
+- Geschwindigkeit 0,5×, 1×, 2×, 4× während der Wiedergabe: Browser und experimenteller 303-Abruf werden gemeinsam angepasst. Zielabstand nach letzter Medienantwort: 2 / 1 / 0,5 / 0,25 s. Bei vollem Puffer, Pause oder ausbleibenden Antworten wird gedrosselt. Bei 2×/4× wird vorgepuffert; reicht die Lieferung nicht, wird sichtbar nachgepuffert. Keine Garantie, dass der Receiver dauerhaft 4× liefern kann. Native Geschwindigkeits- und Qualitätsbefehle bleiben unerforscht; keine unbekannten Befehle gesendet. Audio bleibt ignoriert.
+- Rohzeit bleibt Receiver-Zeit; optionaler ±60-Minuten-Vergleich nur für die Anzeige. Eine spätere automatische Synchronisierung erfordert die separate Untersuchung der Receiver-Einstellungen.
+- Die Behandlung des beobachteten letzten Aufzeichnungsendes ist defensiv: eine klar erkennbare 303-Antwort mit Status -1 wird nur bei bereits belegter letzter Aufzeichnungssekunde als Ende behandelt. Unbekannte oder frühzeitige Antworten werden nicht verschluckt, sondern als Fehler mit kompakten Headerdiagnosedaten ausgegeben. Der betreffende Praxistest in 1.3.0 war erfolgreich.
+- Mobile Bedienelemente in einem gleichmäßigen Raster; nicht verfügbare Schaltflächen deaktiviert, ein Kontext-Hinweis erklärt den Modus. Vollbild und weitere Playerfunktionen wie bisher.
+
+## MP4-Export separat (unveränderte Originalqualität)
+- Aufnahme wählen, Start/Ende in Sekunden ab Aufnahmebeginn (Endsekunde inkl.), maximal 120 s. Standard erste 120 s oder ganze kurze Aufnahme. Export ist stets Originalcodec/Originalauflösung ohne Neukodierung, unabhängig vom Player-Profil.
+- „MP4 vorbereiten“ stoppt eine aktive Wiedergabe und ruft Ausschnitt ab. Erst dann herunterladen. Start am nächsten decodierbaren Schlüsselbild. Export ist der einzige Ablauf, der einen vollständigen Clip temporär speichert.
+- Max. 3 Clips, 128 MiB je Roh-/Zieldatei, max. 180 s Empfang. Clips verfallen nach 5 min ohne Abruf. Kein Export ohne bestätigten 302-Stopp. Wiedergabe, Export und Suche teilen eine Gerätesperre; Live-Streams bleiben unabhängig. Eine aktive Receiver-Wiedergabesitzung pro DCC-Instanz.
+
+## Systemmonitor und CSV
+- Beginnt automatisch beim Start der App, unabhängig von Browsern. Vorgabe 5 s und 24 h. Wahl 2/5/10/30 s und 1/6/24 h/7 Tage. Maximal 60.480 Messpunkte; bei 2 s sind das effektiv etwa 33,6 h, bei 5 s etwa 84 h. Kein regelmäßiges Schreiben auf die NVMe.
+- Zeitraum im Monitor auswählen; CSV enthält **alle** Messwerte dieses Zeitraums, Diagramme werden zur Anzeige auf ca. 1200 Punkte reduziert. CPU-Durchschnitt und Maximum stammen aus den vollständigen Daten. Nach Übernehmen wird der Diagrammzeitraum automatisch auf die gewählte Aufbewahrung gesetzt; anschließend kann der Anzeigezeitraum unabhängig verändert werden. Eine Verkürzung löscht ältere Messpunkte unwiederbringlich, ein späteres Verlängern stellt sie nicht wieder her. Exportdateiname enthält den ausgewählten Zeitraum. Zwei Browser zeigen dieselben gespeicherten Werte. Reset löscht Verlauf für alle Browser. App-Neustart löscht Verlauf und Einstellungen des Monitors; vorher CSV speichern.
+- CSV: Zeitstempel UTC, Betriebszeit, CPU (auf alle Kerne normiert), RSS/PSS/Container-RAM, Live- und Archiv-Netzwerk RX/TX (kbit/s und kumulierte Bytes), Live-/Monitor-Tabs, aktive Worker und FFmpeg/FFprobe, SD/HD/Datenspar und Anzahl Neukodierungen, kumulierte Livefehler, Wiedergabe-/Exportaufträge, temporäre Clips, Queue-Bytes, Archiv-CPU/RAM und Wiedergabeprofil/Quell-/Ausgabecodec, Live-Pufferbytes/Fragmentzahl und Anzahl gespeicherter Messpunkte. Fehlende Messwerte bleiben leer; keine Netzwerkprotokoll-Overheads, keine VPN-Linkgeschwindigkeit. Netzwerk basiert auf Nutzdaten, nicht Router-Zählern. Die Diagramme sind nicht alle Spitzen exakt abbildend; CSV bleibt vollständig.
+- Für diese Version genügen gezielte kurze Tests aus dem Testprotokoll. Kein erneuter Dauer- oder Nachttest erforderlich. Im Leerlauf sollte nach 40–60 s kein FFmpeg mehr laufen.
+- Max. 24 serverseitige Live-Fragmente je aktiver Sitzung, Wiedergabequeue max. 8 Fragmente / 8 MiB + Init. Wiedergabe-Sicherheitszeitlimit 30 min; 25 s ohne Wiedergabe-Anfrage führen zur Freigabe; Pause 30 s. Export-Wächter unverändert.
+
+## Rückkehr zu DCC 1.3.0
+App stoppen; voriges DCC-1.3.0-Quellverzeichnis wiederherstellen und App neu erstellen/installieren. Bestehende Konfiguration und /data nicht löschen. Bei Bedarf HA-Sicherung wiederherstellen. Keine Änderung an der bisherigen ZIP.
