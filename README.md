@@ -14,8 +14,16 @@ DCC 1.4.0 ist der neue offline geprüfte Entwicklungsstand; DCC 1.3.1 bleibt der
 - [Playback-Diagnose V4.1](diagnostics/playback-v4.1/README.md)
 - [Playback-Diagnose V3](diagnostics/playback-v3/README.md)
 
+## Installation über Home Assistant
+
+[Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fvitus1970%2FDCC)
+
+Alternativ unter **Einstellungen → Apps (Add-ons) → App-Store → Repositories** diese URL hinzufügen: `https://github.com/vitus1970/DCC`. Danach DVR Control Center aus dem Repository installieren.
+
+Bei einer vorhandenen lokalen DCC-App muss einmalig migriert werden. Sie hat eine andere App-ID als die GitHub-App und übernimmt die lokalen Daten nicht automatisch. Die lokale App zunächst sichern und stoppen, nicht deinstallieren. Anleitung: [Migration auf GitHub](INSTALLATION.md#einmaliger-wechsel-von-lokaler-app-zum-github-repository).
+
 ## Betrieb
-Den Ordner `dvr_control_center` wie in der Installationsanleitung als lokale HAOS-App installieren. Die IP-Adresse `192.0.2.10` ist ein Dokumentationsplatzhalter und muss durch die Adresse des eigenen Receivers ersetzt werden. Vorhandene lokal gespeicherte Optionen und Kameranamen beim Update beibehalten. Passwörter ausschließlich in den HAOS-Optionen oder über die verdeckte Terminalabfrage eingeben.
+Die GitHub-App ist der bevorzugte Installationsweg. Die lokale ZIP-Installation bleibt als Rückfall- und Entwicklungsoption erhalten. Die IP-Adresse `192.0.2.10` ist ein Dokumentationsplatzhalter und muss durch die Adresse des eigenen Receivers ersetzt werden. Vorhandene lokal gespeicherte Optionen und Kameranamen beim Update beibehalten. Passwörter ausschließlich in den HAOS-Optionen oder über die verdeckte Terminalabfrage eingeben.
 
 ## Offline-Tests
 Python 3.9+ (App-Container Python 3.12), FFmpeg/FFprobe und Node.js für die JS-Tests.

@@ -1,6 +1,29 @@
 # DCC 1.4.0 – Home Assistant OS (Raspberry Pi 5)
 
-## Aktualisieren
+## Installation und zukünftige Updates über GitHub
+
+Repository: `https://github.com/vitus1970/DCC`
+
+1. **Einstellungen → Apps (je nach HA-Version Add-ons) → App-Store** öffnen.
+2. Im Menü oben rechts **Repositories** wählen; Repository-URL hinzufügen. Alternativ [Repository hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fvitus1970%2FDCC).
+3. **DVR Control Center (DCC)** im Store suchen und die App **DVR Control Center** (1.4.0, aarch64) aus diesem Repository installieren.
+4. App-Optionen konfigurieren, speichern, starten und Log/Weboberfläche prüfen.
+
+Der Supervisor klont das Repository und baut das Image auf dem Pi. Es ist kein separates ZIP nötig; Internetzugriff wird bei der Installation bzw. beim Update benötigt, nicht zur lokalen Nutzung von DCC. Nach der einmaligen Migration werden neue Versionen mit erhöhter Versionsnummer über die HA-App-Store-Updatefunktion angeboten. Die Repository-URL unverändert lassen. Keine automatische Aktualisierung während der Testphase.
+
+## Einmaliger Wechsel von lokaler App zum GitHub-Repository
+
+Die lokale App besitzt die ID `local_dvr_control_center`. Die neue App erhält eine ID mit Repository-Präfix. Deshalb handelt es sich einmalig um eine Neuinstallation, nicht um ein direktes Update der alten App.
+
+1. In Home Assistant eine Sicherung der bestehenden lokalen DCC-App erstellen. Die Sicherung privat aufbewahren. Ggf. Systemmonitor-CSV exportieren (der Verlauf ist flüchtig).
+2. In den HA-Optionen alle bisherigen Werte lokal notieren oder sicher kopieren: Receiver-Adresse, Receiver-/Web-Benutzer und Passwörter, Kanalnummern, Namen, übrige Optionen und Port-Mapping. Die Anzeige-Reihenfolge und Namen aus der bisherigen DCC-Kameraseite lokal notieren, da sie in der bisherigen App separat in `/data/dcc_layout.json` liegen.
+3. Alte App stoppen; Autostart und Watchdog der alten App deaktivieren, falls eingeschaltet. **Nicht deinstallieren und keine Daten löschen.**
+4. Neue GitHub-App wie oben installieren, noch nicht starten. Die bisherigen Werte in ihrer HA-Konfiguration eintragen und speichern. Port wie bisher (Standard 8080/TCP); die neue und alte App niemals gleichzeitig auf demselben Port starten.
+5. Neue App starten, anmelden, unter **Konfiguration → Kameras** die bisherigen Namen und Reihenfolge wiederherstellen und speichern. Erst dann gezielte Tests aus [TESTPROTOKOLL.md](TESTPROTOKOLL.md) durchführen.
+6. Bei Erfolg die alte lokale App vorerst gestoppt als Rückfall behalten. Erst nach eigener Bestätigung optional deinstallieren.
+7. Rückfall: neue App stoppen, deren Autostart/Watchdog ausschalten und die bisherige lokale App wieder starten. Die Sicherung nur falls benötigt wiederherstellen. Keine Daten der jeweils anderen App überschreiben.
+
+## Aktualisieren per ZIP (bisherige lokale Installation)
 1. Bestehende DCC 1.3.1 sichern; vorherige ZIP behalten.
 2. DCC-App stoppen.
 3. ZIP entpacken und den vollständigen Ordner **dvr_control_center** in der bereits funktionierenden Samba-Freigabe **local_apps** in den bisherigen gleichnamigen App-Ordner kopieren/ersetzen. Keine zweite App anlegen, nicht deinstallieren, /data nicht löschen.
@@ -8,7 +31,7 @@
 5. App starten, Log kontrollieren und bisherige HTTP-Adresse öffnen. Bei Bedarf Browser hart neu laden.
 6. Testprotokoll.html lokal öffnen oder TESTPROTOKOLL.md verwenden.
 
-App-ID/slug, Port 8080, HA-Optionen und Layoutformat bleiben gleich. Namen und Reihenfolge liegen weiter in /data/dcc_layout.json. Die alten Optionen jpeg_width und jpeg_fps bleiben aus Kompatibilitätsgründen erhalten; der reguläre Browserplayer nutzt sie nicht mehr. Keine Änderung der Receiver-Uhr, Aufnahmepläne oder sonstiger Receiver-Einstellungen. Nur lokaler Betrieb. HTTP ohne TLS nur im vertrauenswürdigen LAN/VPN, keine Portweiterleitung. Das Paket enthält nur Code und Dokumentation, keine Kamerabilder oder Zugangsdaten. Docker-Build benötigt wie bisher Netzwerkzugriff auf Basisimage und Paketrepository.
+Bei Aktualisierung innerhalb derselben Installationsquelle bleiben App-ID/slug, Port 8080, HA-Optionen und Layoutformat gleich. Namen und Reihenfolge liegen weiter in /data/dcc_layout.json. Die alten Optionen jpeg_width und jpeg_fps bleiben aus Kompatibilitätsgründen erhalten; der reguläre Browserplayer nutzt sie nicht mehr. Keine Änderung der Receiver-Uhr, Aufnahmepläne oder sonstiger Receiver-Einstellungen. Nur lokaler Betrieb. HTTP ohne TLS nur im vertrauenswürdigen LAN/VPN, keine Portweiterleitung. Das Paket enthält nur Code und Dokumentation, keine Kamerabilder oder Zugangsdaten. Docker-Build benötigt wie bisher Netzwerkzugriff auf Basisimage und Paketrepository.
 
 ## Live und Wiedergabe: H.264 / fragmentiertes MP4
 | Profil | Quelle Live | Ausgabe (max.) | Kodierung |
