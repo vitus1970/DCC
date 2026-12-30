@@ -1,26 +1,16 @@
-# DCC 1.3.1 – gezielter Änderungstest
+# DCC 1.4.0 – gezielter Praxistest
 
-Ungefähr 15–20 Minuten, kein erneuter Dauer- oder Nachttest. Die in 1.3.0 bestandenen Funktionen werden nicht einzeln erneut geprüft. Bei Fehler Gerät/Browser, Profil, Uhrzeit und genaue Meldung notieren. Keine Zugangsdaten übertragen.
+Nur neue/geänderte Funktionen prüfen, kein erneuter Langzeittest. Status: OK / FEHLER / OFFEN.
 
-## A – Update und Bedienung
-1. Update installieren; App startet, Anmeldung und Kameranamen/Reihenfolge bleiben erhalten.
-2. Liveübersicht 4 und 8: Zoom nicht angeboten. Einzelansicht: Zoom verfügbar, benachbarte Kameras mit ihren tatsächlichen Namen statt Vorherige/Nächste; am Rand kein ungültiger Wechsel.
-3. Wiedergabe und Kameras öffnen: Navigationsbuttons oberhalb einer einheitlichen Trennlinie; keine abgeschnittenen Elemente.
-
-## B – Wiedergabegeschwindigkeit
-4. Eine möglichst lange Aufnahme (mindestens 2 Minuten) in SD starten. 1× für 15–20 s: flüssig, 303-Zielintervall ca. 1 s. Wiedergabestatistik kopieren.
-5. Ohne Stopp auf 2× wechseln: ca. 20 s beobachten. Zeitstempel im Video soll etwa doppelt so schnell laufen. Kein regelmäßiger Stopp. Statistik kopieren.
-6. Ohne Stopp auf 4× wechseln: ca. 20 s beobachten. Vor-/Nachpuffern darf angezeigt werden, wiederholte längere Pausen als FEHLER notieren. Statistik kopieren; ein langsamerer Receiver ist möglich.
-7. Während der Wiedergabe 4× → 1× → 0,5× → 1× wechseln; kein Codec-/Sitzungsneustart. Kurze Pause, Fortsetzen und ±10 s prüfen. 
-8. Stopp drücken; danach neuen Clip starten und am Ende regulären Stopp prüfen. Keine verwaisten Wiedergabeprozesse. Optional: bei Fehler Vergleich in HD oder Datenspar.
-
-## C – Datensparprofil (kurzer Vergleich)
-9. Dieselbe Liveübersicht, gleiche Zuschauerzahl und möglichst ähnliche Szene zuerst 2 min SD, dann 2 min Datenspar. Systemmonitor Live-TX in kbit/s vergleichen; Datenspar soll niedriger sein, 480×270/max. 2 FPS. Bildqualität und CPU notieren. Falls möglich kurz im VPN prüfen.
-10. Dieselbe Aufnahme 30 s in SD und 30 s in Datenspar (je 1×). Archiv-TX vergleichen und Bildqualität prüfen; Dauer und Quellbildrate müssen gleich bleiben. Originalexport eines kurzen Ausschnitts muss weiterhin Originalqualität behalten.
-
-## D – Systemmonitor
-11. Vor Änderung gegebenenfalls alten Verlauf exportieren. Auf 2 s / 1 h einstellen und übernehmen: Diagramm sofort 1 h, CSV-Dateiname -1h. Nach ca. 10 s zurück auf 5 s / 24 h: Diagramm sofort 24 h, CSV-Dateiname -24h. Ältere Daten als 1 h werden durch Verkürzen gelöscht; das ist beabsichtigt.
-12. Monitor schließen, 1 min Liveansicht nutzen, dann alle Live-/Wiedergabetabs schließen. Nach 40–60 s Monitor öffnen. CSV 1 h exportieren: auch die Phase bei geschlossenem Monitor und Leerlauf enthalten, Zeitstempel/Intervalle, Live-Pufferbytes, Fragmentzahl, Messpunktzahl plausibel, 0 FFmpeg im Leerlauf.
-
-## Rückmeldung
-Status je Punkt OK / FEHLER / OFFEN. Bitte die kopierten Statistiken 1×, 2×, 4×, Vergleichswerte SD/Datenspar und den kurzen CSV-Export beilegen. Keine lange Messreihe nötig.
+1. Update installieren; App startet, Anmeldung, HA-Optionen, Kameranamen und Reihenfolge erhalten: OFFEN
+2. Liveansicht, Wiedergabe, Systemmonitor, Konfiguration nacheinander öffnen: Titel, vier Hauptmenüpunkte, linke Ausrichtung, Breite, Trennlinie, aktive Auswahl identisch: OFFEN
+3. Mac und iPhone hoch/quer: dunkle, einheitliche Dropdowns und Bedienelemente; kein horizontaler Seitenüberlauf; alle Hauptmenüpunkte erreichbar: OFFEN
+4. Konfiguration → Kameras: Namen ändern und Reihenfolge verschieben, speichern, Live neu öffnen; ursprüngliche Einstellung anschließend wiederherstellen. Alte Adresse /settings öffnet Kameras: OFFEN
+5. Konfiguration öffnen: kein automatischer Receiver-Abruf. Receiver-Daten lesen: Antwortstatus (bei vier Kameras möglichst 24/24), Systeminformationen, HDD und Aufnahmeparameter plausibel: OFFEN
+6. Datum/Uhrzeit: Dezember korrekt, Receiver-Zeit und Browserzeit vergleichen; erwartete Abweichung ungefähr +1 h, sofern Receiver unverändert. Keine Zeitänderung: OFFEN
+7. Aufnahmeplanung, Videoqualität, Ereignisse: zwischen allen vier Kameras wechseln; Status plausibel; unbekannte Codes als Rohwerte; keine speicherbaren Receiver-Einstellungen: OFFEN
+8. Receiver-Abfrage bei aktiver Archivwiedergabe: klare Beschäftigt-Meldung; Wiedergabe unbeeinträchtigt. Nach Stopp erneut lesen; mit aktiver Liveansicht prüfen: OFFEN
+9. Monitor: ggf. CSV vorher sichern. Messintervall 2 s, Server-Aufbewahrung 1 h auswählen. Vor Übernehmen keine Diagrammänderung. Übernehmen/Bestätigen: 1 h und CSV -1h: OFFEN
+10. Zurück auf 5 s / 24 h; vor Übernehmen bleibt 1 h, danach 24 h und CSV -24h. Ältere gelöschte Werte kehren nicht zurück: OFFEN
+11. Anzeige + CSV separat 6 h wählen und übernehmen, Server-Aufbewahrung bleibt 24 h. Zweiter Monitor-Tab zeigt bestätigte Serverwerte. Keine periodische Rücksetzung der Entwurfsfelder: OFFEN
+12. Kurztest Live SD/Datenspar, Archiv HD/SD mit Pause und 4×, Original-MP4-Export. Tabs schließen; nach 40–60 s kein verwaister FFmpeg-Prozess: OFFEN

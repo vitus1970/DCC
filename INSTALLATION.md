@@ -1,10 +1,10 @@
-# DCC 1.3.1 – Home Assistant OS (Raspberry Pi 5)
+# DCC 1.4.0 – Home Assistant OS (Raspberry Pi 5)
 
 ## Aktualisieren
-1. Bestehende DCC 1.3.0 sichern; vorherige ZIP behalten.
+1. Bestehende DCC 1.3.1 sichern; vorherige ZIP behalten.
 2. DCC-App stoppen.
 3. ZIP entpacken und den vollständigen Ordner **dvr_control_center** in der bereits funktionierenden Samba-Freigabe **local_apps** in den bisherigen gleichnamigen App-Ordner kopieren/ersetzen. Keine zweite App anlegen, nicht deinstallieren, /data nicht löschen.
-4. App-Store aktualisieren (Menü → nach Updates suchen), DCC 1.3.1 aktualisieren bzw. neu erstellen, falls angezeigt.
+4. App-Store aktualisieren (Menü → nach Updates suchen), DCC 1.4.0 aktualisieren bzw. neu erstellen, falls angezeigt.
 5. App starten, Log kontrollieren und bisherige HTTP-Adresse öffnen. Bei Bedarf Browser hart neu laden.
 6. Testprotokoll.html lokal öffnen oder TESTPROTOKOLL.md verwenden.
 
@@ -30,6 +30,14 @@ Live: 4/8-Übersicht startet in SD, Einzelansicht in HD. Profil je Kamera manuel
 - Die Behandlung des beobachteten letzten Aufzeichnungsendes ist defensiv: eine klar erkennbare 303-Antwort mit Status -1 wird nur bei bereits belegter letzter Aufzeichnungssekunde als Ende behandelt. Unbekannte oder frühzeitige Antworten werden nicht verschluckt, sondern als Fehler mit kompakten Headerdiagnosedaten ausgegeben. Der betreffende Praxistest in 1.3.0 war erfolgreich.
 - Mobile Bedienelemente in einem gleichmäßigen Raster; nicht verfügbare Schaltflächen deaktiviert, ein Kontext-Hinweis erklärt den Modus. Vollbild und weitere Playerfunktionen wie bisher.
 
+## Konfiguration und einheitliche Oberfläche
+- Alle vier Hauptseiten nutzen dieselbe linke Kopfzeile, adaptive Breite (maximal 1600 CSS-Pixel), Navigation, Farben und Steuerelemente. Mobil zweispaltige Hauptnavigation; Inhalte bleiben unterschiedlich entsprechend ihrer Funktion.
+- Kameras befindet sich unter Konfiguration → Kameras. Alte Adresse /settings öffnet weiterhin diesen Bereich. Kameranamen und Reihenfolge werden wie bisher nur in DCC gespeichert.
+- In Konfiguration „Receiver-Daten lesen“ betätigen. Eine lesende Kontrolle (24 Abfragen bei vier Kameras), keine periodische Abfrage; Receiver-Suche/Wiedergabe/Export sperren parallele Konfigurationsabfragen. Live bleibt unabhängig.
+- System, Datum/Uhrzeit, HDD, Wochenplan, Videoqualität und Ereignis-/Kanalstatus. Monatswert nullbasiert. Zeitvergleich mit Browser-Zeitzone zum Abfragezeitpunkt, keine Korrektur des Receivers oder alter Aufzeichnungen. Keine Rate-/Auflösungsinterpretation aus ungeklärten Codes. Fehlende Werte sind als solche gekennzeichnet.
+- Receiver-Einstellungen sind nicht beschreibbar. Einziger Speichervorgang in diesem Menü betrifft lokale DCC-Kameranamen und Reihenfolge.
+- Keine 1.3.2; direkte Aktualisierung 1.3.1 → 1.4.0.
+
 ## MP4-Export separat (unveränderte Originalqualität)
 - Aufnahme wählen, Start/Ende in Sekunden ab Aufnahmebeginn (Endsekunde inkl.), maximal 120 s. Standard erste 120 s oder ganze kurze Aufnahme. Export ist stets Originalcodec/Originalauflösung ohne Neukodierung, unabhängig vom Player-Profil.
 - „MP4 vorbereiten“ stoppt eine aktive Wiedergabe und ruft Ausschnitt ab. Erst dann herunterladen. Start am nächsten decodierbaren Schlüsselbild. Export ist der einzige Ablauf, der einen vollständigen Clip temporär speichert.
@@ -37,10 +45,10 @@ Live: 4/8-Übersicht startet in SD, Einzelansicht in HD. Profil je Kamera manuel
 
 ## Systemmonitor und CSV
 - Beginnt automatisch beim Start der App, unabhängig von Browsern. Vorgabe 5 s und 24 h. Wahl 2/5/10/30 s und 1/6/24 h/7 Tage. Maximal 60.480 Messpunkte; bei 2 s sind das effektiv etwa 33,6 h, bei 5 s etwa 84 h. Kein regelmäßiges Schreiben auf die NVMe.
-- Zeitraum im Monitor auswählen; CSV enthält **alle** Messwerte dieses Zeitraums, Diagramme werden zur Anzeige auf ca. 1200 Punkte reduziert. CPU-Durchschnitt und Maximum stammen aus den vollständigen Daten. Nach Übernehmen wird der Diagrammzeitraum automatisch auf die gewählte Aufbewahrung gesetzt; anschließend kann der Anzeigezeitraum unabhängig verändert werden. Eine Verkürzung löscht ältere Messpunkte unwiederbringlich, ein späteres Verlängern stellt sie nicht wieder her. Exportdateiname enthält den ausgewählten Zeitraum. Zwei Browser zeigen dieselben gespeicherten Werte. Reset löscht Verlauf für alle Browser. App-Neustart löscht Verlauf und Einstellungen des Monitors; vorher CSV speichern.
+- Zeitraum im Monitor auswählen; CSV enthält **alle** Messwerte dieses Zeitraums, Diagramme werden zur Anzeige auf ca. 1200 Punkte reduziert. CPU-Durchschnitt und Maximum stammen aus den vollständigen Daten. Alle drei Auswahlfelder bleiben Entwürfe bis Übernehmen. Bei Änderung der Aufbewahrung folgt der Anzeigeentwurf, sofern nicht separat gewählt; Anzeige und CSV verwenden immer den bestätigten Zeitraum. Der Server bestätigt das Messintervall und die Aufbewahrung; der Anzeigezeitraum ist pro Browser-Tab. Verkürzen erfordert Bestätigung. Eine Verkürzung löscht ältere Messpunkte unwiederbringlich, ein späteres Verlängern stellt sie nicht wieder her. Exportdateiname enthält den ausgewählten Zeitraum. Zwei Browser zeigen dieselben gespeicherten Werte. Reset löscht Verlauf für alle Browser. App-Neustart löscht Verlauf und Einstellungen des Monitors; vorher CSV speichern.
 - CSV: Zeitstempel UTC, Betriebszeit, CPU (auf alle Kerne normiert), RSS/PSS/Container-RAM, Live- und Archiv-Netzwerk RX/TX (kbit/s und kumulierte Bytes), Live-/Monitor-Tabs, aktive Worker und FFmpeg/FFprobe, SD/HD/Datenspar und Anzahl Neukodierungen, kumulierte Livefehler, Wiedergabe-/Exportaufträge, temporäre Clips, Queue-Bytes, Archiv-CPU/RAM und Wiedergabeprofil/Quell-/Ausgabecodec, Live-Pufferbytes/Fragmentzahl und Anzahl gespeicherter Messpunkte. Fehlende Messwerte bleiben leer; keine Netzwerkprotokoll-Overheads, keine VPN-Linkgeschwindigkeit. Netzwerk basiert auf Nutzdaten, nicht Router-Zählern. Die Diagramme sind nicht alle Spitzen exakt abbildend; CSV bleibt vollständig.
 - Für diese Version genügen gezielte kurze Tests aus dem Testprotokoll. Kein erneuter Dauer- oder Nachttest erforderlich. Im Leerlauf sollte nach 40–60 s kein FFmpeg mehr laufen.
 - Max. 24 serverseitige Live-Fragmente je aktiver Sitzung, Wiedergabequeue max. 8 Fragmente / 8 MiB + Init. Wiedergabe-Sicherheitszeitlimit 30 min; 25 s ohne Wiedergabe-Anfrage führen zur Freigabe; Pause 30 s. Export-Wächter unverändert.
 
-## Rückkehr zu DCC 1.3.0
-App stoppen; voriges DCC-1.3.0-Quellverzeichnis wiederherstellen und App neu erstellen/installieren. Bestehende Konfiguration und /data nicht löschen. Bei Bedarf HA-Sicherung wiederherstellen. Keine Änderung an der bisherigen ZIP.
+## Rückkehr zu DCC 1.3.1
+App stoppen; voriges DCC-1.3.1-Quellverzeichnis wiederherstellen und App neu erstellen/installieren. Bestehende Konfiguration und /data nicht löschen. Bei Bedarf HA-Sicherung wiederherstellen. Keine Änderung an der bisherigen ZIP.

@@ -1,11 +1,16 @@
-# DCC 1.3.1 – Offline-Prüfbericht
+# DCC 1.4.0 – Offline-Prüfbericht
 
-Basis: bestandene Version DCC 1.3.0, unverändert aufbewahrt. Kein Zugriff auf den tatsächlichen Receiver/Raspberry Pi während dieser Entwicklung.
+## Erfolgreich
+- 35 Python-Tests, inklusive Original-BIN-Daten für Live HD/SD/Datenspar und Archiv, authentifizierte HTTP-Integration, Originalexport, Stop und Pausenfreigabe. 35/35 nach Korrektur der Freigabereihenfolge der Konfigurationssperre.
+- Node.js: Player-Logik, Monitor-Entwurfs-/Übernehmen-Verhalten einschließlich verspäteter Serverantwort, unabhängiger Anzeigezeitraum, CSV-Dateinamen 1 h/24 h; Konfigurations-UI-Logik (Datum, Status, Festplatte, Untermenü).
+- Gemeinsamer Header in allen vier serverseitig gerenderten HTML-Seiten, jeweils genau ein aktiver Hauptmenüpunkt, Kameras nicht mehr im Hauptmenü. JS-Syntax aller Seiten geprüft.
+- Neue Konfigurationsroute: Login erforderlich, keine Abfrage beim Seitenöffnen, Sperre gegen Archivkonkurrenz, Freigabe bei Erfolg und Fehler; bestehendes Layout-Format erhalten.
+- V3-JSON-Feldwerte offline geprüft; Kalenderzeit mit nullbasiertem Monatswert plausibel interpretiert. Statusfelder aus V3 bleiben Rohwerte.
+- App-Slug, Port, HA-Schema und Datenpfad bleiben gleich. Keine Receiver-Schreibbefehle ergänzt.
 
-- 29 Regressionstests bestanden (Python unittest mit originalen Live-, Playback- und Katalog-BINs), zusätzlich 2 gezielte Tests zur 303-Taktung, Geschwindigkeitswechsel und Queue-Drosselung. Authentifizierter HTTP-Test einschließlich Geschwindigkeits-API und ungültigem Wert. Originalexport, Stop und Aufzeichnungsgrenze geprüft.
-- Node-Tests zur Playerlogik und JavaScript-Syntaxprüfung der Seiten bestanden.
-- Vergleich der identischen SD-BIN: H.264 SD 297.595 Bytes, H.264 Datenspar 59.725 Bytes (Summe der erzeugten MP4-Medienfragmente ohne Init; ca. 80 % weniger). Beide Ausgaben vollständig dekodierbar im geprüften Ausschnitt. Die tatsächliche Live-TX-Rate inklusive HTTP, Szene und Zuschauerzahl kann abweichen. 12 kbit/s VBV und 2 FPS im Sparprofil sind bewusst aggressiv; Bildqualität praktisch prüfen.
-- Archiv-SD und -Datenspar mit originaler Aufnahme getestet, jeweils 98 Bilder im Testfenster. Wiedergabe-FPS erhalten, Export bleibt Original ohne Neukodierung.
-- Beim 303-Test lieferte ein simuliertes Gerät Daten bei ca. 0,25 s Abstand; Stop an der Aufzeichnungsgrenze. Das beweist nicht, dass die echte Firmware die Datenrate dauerhaft erreicht.
-- Die alte CAB-Datei war nicht abrufbar. Native Geschwindigkeits-/Qualitätssteuerung und automatische Receiver-Uhrsynchronisierung bleiben separate Aufgaben; keine unbekannten Befehle gesendet.
-- Gezielter HAOS-Praxistest bleibt notwendig (Browser, Datenspar-Bildqualität, 2×/4× am Receiver, Monitor-Skalierung). Kein erneuter langer Stabilitätstest vorgesehen.
+## Noch offen
+- Visuelle Browserprüfung: Chromium-Programm in dieser Umgebung nicht startbar (fehlende lokale Browser-Binärdatei). Der optionale Prüfcode check_ui_140.py ist enthalten, lief hier nicht erfolgreich. Mac/iPhone und reale HAOS-Installation bleiben Praxistest.
+- Receiver-Konfigurationsintegration wurde simuliert; V3 dagegen ist am echten Receiver erfolgreich bestätigt. Keine Verbindung zum realen Receiver in der Offline-Prüfung.
+- Keine automatische Zeitsynchronisation, keine Änderung der Aufnahmeregeln, keine Änderung der nativen Qualität oder Geschwindigkeit. Unbekannte Werte werden ausdrücklich nicht als gemessene Medienparameter interpretiert.
+
+Nur gezielte Praxistests aus TESTPROTOKOLL.md oder Testprotokoll.html, kein erneut angeforderter Langzeittest.

@@ -17,10 +17,22 @@
 - 1016 rec_qlty_cfg: gemeldete FPS/Auflösungswerte nicht als reale Decoderwerte behandeln.
 - 1107/1108: Streamprofile aus Lesen allein nicht als tatsächliche Auflösung bewerten.
 
+## Konfigurationsdiagnose V3 – Praxistest bestätigt
+- 24/24 erfolgreiche Antworten, einschließlich 1101 für vier Kanäle. Statusfelder für Aufnahme, Bewegung und Videoverlust vorhanden; gemeldete FPS/Bitrate und Auflösungscodes nicht als tatsächliche Decoderwerte interpretieren.
+- Kalender-Monat offenbar nullbasiert (Dezember = 11), Zeitvergleich plausibel; DCC 1.4.0 berücksichtigt dies. Keine Zeitsynchronisation auslösen.
+- Alle vier Wochenpläne melden 02 (Ereignisaufnahme) und Vor-/Nachlauf je zehn Sekunden.
+- Keine privaten JSON-Daten im Repository.
+
+## DCC 1.4.0 – neue Funktionen
+- Einheitlicher Header, Navigation, Seitenbreite, mobile Hauptnavigation und Steuerelemente. Kameras als Unterbereich der Konfiguration, /settings als kompatible Adresse.
+- Konfigurationsabfragen nur bei Bedarf, Lesezugriff mit Gerätesperre gegen Archivkonkurrenz; kein Receiver-Schreiben.
+- Systemmonitor: Entwurf statt sofortigem Diagrammwechsel, Übernehmen, konsistente CSV-Namen und Schutz vor verspäteten Poll-Antworten.
+- Gezielter Praxistest offen; keine 1.3.2.
+
 ## Nächste Schritte
-1. Systemmonitor-Fehler in DCC 1.4.0 beheben: Entwurfswerte erst nach Übernehmen anwenden, bestätigte Serverwerte und Diagramm-/CSV-Zeitraum synchronisieren; Regressionstest 2 s / 1 h → 5 s / 24 h. Keine Version 1.3.2.
-2. Konfigurationsdiagnose V3: Uhrzeit (1000), Kanalkennung, weitere numerische Ereignisfelder und optionale Kanalstatusabfrage (1101) implementiert und offline getestet. Kurzer Receiver-Test offen; keine vertraulichen Werte exportieren.
-3. DCC 1.4.0: Receiver-Verwaltung zunächst nur lesend: System, Zeit, Speicher, Aufnahmeplanung, Videoqualität, Ereignisse; Informationen bei Bedarf abfragen.
+1. Systemmonitor-Korrektur in DCC 1.4.0 am Pi praktisch prüfen.
+2. DCC 1.4.0: Receiver-Leseintegration und neue Oberfläche gezielt praktisch prüfen.
+3. Weitere Receiver-Informationen nur nach Protokollvalidierung ergänzen.
 4. Zeitabgleich: lokale NTP-Quelle, Zeitzone/Sommerzeit validieren, IPC-Zeitsynchronisation. Historische Aufnahmezeiten berücksichtigen.
 5. Schreibzugriff erst nach verifizierter Semantik, expliziter Bestätigung, Rücklesen und ggf. Wiederherstellung.
 6. Native Substream-/Archivqualität und 303-Parameter separat untersuchen; WLAN-Signalstärke, Videoverlust, Kamera-Netzwerktopologie, Home-Assistant-Sensoren.
