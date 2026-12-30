@@ -18,9 +18,9 @@
 - 1107/1108: Streamprofile aus Lesen allein nicht als tatsächliche Auflösung bewerten.
 
 ## Nächste Schritte
-1. Systemmonitor-Fehler beheben (1.3.2).
-2. Diagnose erweitern: Uhrzeit (1000), Kanalkennung, weitere numerische Ereignisfelder und Gerät-/Kamera-Status; keine vertraulichen Daten exportieren.
-3. Receiver-Verwaltung zunächst nur lesend: System, Zeit, Speicher, Aufnahmeplanung, Videoqualität, Ereignisse; Informationen bei Bedarf abfragen.
+1. Systemmonitor-Fehler in DCC 1.4.0 beheben: Entwurfswerte erst nach Übernehmen anwenden, bestätigte Serverwerte und Diagramm-/CSV-Zeitraum synchronisieren; Regressionstest 2 s / 1 h → 5 s / 24 h. Keine Version 1.3.2.
+2. Konfigurationsdiagnose V3: Uhrzeit (1000), Kanalkennung, weitere numerische Ereignisfelder und optionale Kanalstatusabfrage (1101) implementiert und offline getestet. Kurzer Receiver-Test offen; keine vertraulichen Werte exportieren.
+3. DCC 1.4.0: Receiver-Verwaltung zunächst nur lesend: System, Zeit, Speicher, Aufnahmeplanung, Videoqualität, Ereignisse; Informationen bei Bedarf abfragen.
 4. Zeitabgleich: lokale NTP-Quelle, Zeitzone/Sommerzeit validieren, IPC-Zeitsynchronisation. Historische Aufnahmezeiten berücksichtigen.
 5. Schreibzugriff erst nach verifizierter Semantik, expliziter Bestätigung, Rücklesen und ggf. Wiederherstellung.
 6. Native Substream-/Archivqualität und 303-Parameter separat untersuchen; WLAN-Signalstärke, Videoverlust, Kamera-Netzwerktopologie, Home-Assistant-Sensoren.

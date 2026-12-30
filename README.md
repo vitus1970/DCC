@@ -3,12 +3,13 @@
 Lokale Receiver-Verwaltung und Videoüberwachung für Home Assistant OS (Raspberry Pi 5 / aarch64). Keine Cloud-Anbindung erforderlich. Zugriff im eigenen LAN oder über VPN; keine Portweiterleitung.
 
 ## Stand
-DCC 1.3.1 ist der zuletzt praktisch getestete App-Stand. Live- und Archivwiedergabe mit H.264/fMP4, SD/HD/Datenspar, gemeinsam genutzte Live-Streams, Aufnahmekalender, Zeitleiste, Original-MP4-Export, browserunabhängiger Systemmonitor und CSV-Export. Nur Diagnose V2 ist bereits getrennt zur Receiver-Konfiguration vorhanden; die App selbst verändert keine Receiver-Einstellungen.
+DCC 1.3.1 ist der zuletzt praktisch getestete App-Stand. Live- und Archivwiedergabe mit H.264/fMP4, SD/HD/Datenspar, gemeinsam genutzte Live-Streams, Aufnahmekalender, Zeitleiste, Original-MP4-Export, browserunabhängiger Systemmonitor und CSV-Export. Konfigurationsdiagnose V2 (am Receiver bestätigt) und V3 (offline getestet) sind getrennt zur Receiver-Konfiguration vorhanden; die App selbst verändert keine Receiver-Einstellungen.
 
 - [Installation und Update](INSTALLATION.md)
 - [Gezieltes Testprotokoll](TESTPROTOKOLL.md)
 - [Offline-Prüfbericht der Version 1.3.1](PRUEFBERICHT.md)
 - [Entwicklungsplan und Protokollstand](ROADMAP.md)
+- [Konfigurationsdiagnose V3](diagnostics/config-v3/README.md)
 - [Konfigurationsdiagnose V2](diagnostics/config-v2/README.md)
 - [Playback-Diagnose V4.1](diagnostics/playback-v4.1/README.md)
 - [Playback-Diagnose V3](diagnostics/playback-v3/README.md)
