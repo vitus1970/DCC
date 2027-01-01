@@ -92,3 +92,14 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
 ## DCC 1.5.1
 - Browser-Tab-Titel für Liveansicht und Wiedergabe vereinheitlicht; keine funktionalen Änderungen am Receiver oder Streaming.
 - Nächster Entwicklungsbereich: kamerabezogene Konfiguration und Aufnahmezeitpläne nach separater Protokollvalidierung.
+
+## Schreibdiagnose V4.0 – Aufnahmeplanung (Vorbereitung DCC 1.6.0)
+- 1014/1015 und vollständiges Kanal-XML aus Originalclient belegt;
+  7 × 24 Stunden, einzelne Kanalmaske, Vor-/Nachlauf und Streamtyp.
+- Diagnose V4.0: standardmäßig lesen, optional genau ein identischer
+  Schreibvorgang des bekannten Ereignisplans eines Kanals.
+  Vergleich aller vier Kanäle einschließlich Basis-/Ereignis- und Qualitätsdaten,
+  zwei unabhängige Rückleseprüfungen; 14 Offline-Tests bestanden.
+- Reale Bestätigung offen. Danach reversible Einzelwertänderung, dann
+  Wochenplan-Codes und Bewegungserkennung getrennt untersuchen.
+  DCC 1.5.1 bleibt unverändert.
