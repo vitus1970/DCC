@@ -100,6 +100,17 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
   Schreibvorgang des bekannten Ereignisplans eines Kanals.
   Vergleich aller vier Kanäle einschließlich Basis-/Ereignis- und Qualitätsdaten,
   zwei unabhängige Rückleseprüfungen; 14 Offline-Tests bestanden.
-- Reale Bestätigung offen. Danach reversible Einzelwertänderung, dann
+- Reale Bestätigung: ACK 0 für Kanal 1; fünf übereinstimmende Plan-Snapshots,
+  alle Basis-/Qualitätsvergleiche true. Manueller Menüvergleich und Abbruch
+  noch offen. Danach reversible Einzelwertänderung, dann
   Wochenplan-Codes und Bewegungserkennung getrennt untersuchen.
   DCC 1.5.1 bleibt unverändert.
+
+## Schreibdiagnose V4.1 – Nachaufzeichnungsdauer
+- Originalclient: 0–60 s in 5-s-Schritten für Vor-/Nachlauf.
+- Nur Kanal 1, delay_time 10 → 20 → 10 s, getrennte Bestätigungen;
+  Wiederherstellung nur mit erfolgreichem B-Bericht, bekanntem Zustand.
+  Alle übrigen Felder und Kanäle werden gegen die erwarteten Werte geprüft.
+- 23 Offline-Tests bestanden. Reale Übernahme und Wirkung offen.
+  Danach Wochenraster-Codes validieren und Ereigniseinstellungen separat
+  untersuchen. DCC 1.5.1 unverändert.
