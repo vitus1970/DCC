@@ -9,6 +9,7 @@ DCC 1.4.0 ist der neue offline geprüfte Entwicklungsstand; DCC 1.3.1 bleibt der
 - [Gezieltes Testprotokoll](TESTPROTOKOLL.md)
 - [Offline-Prüfbericht der Version 1.4.0](PRUEFBERICHT.md)
 - [Entwicklungsplan und Protokollstand](ROADMAP.md)
+- [Schreibdiagnose V3.0](diagnostics/write-v3/README.md)
 - [Konfigurationsdiagnose V3](diagnostics/config-v3/README.md)
 - [Konfigurationsdiagnose V2](diagnostics/config-v2/README.md)
 - [Playback-Diagnose V4.1](diagnostics/playback-v4.1/README.md)

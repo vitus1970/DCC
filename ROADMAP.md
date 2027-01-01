@@ -59,3 +59,15 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
   Schreibwiederholungen. 15 Offline-Tests bestanden; Praxistest offen.
 - Zeit-/Zeitzonen-/Sommerzeit-Änderung bleibt für die nächste Diagnosestufe
   gesperrt. DCC 1.4.0 unverändert.
+
+## Schreibdiagnose V3.0
+- V2-Praxistest: 6/6 OK, Intervalländerung und Wiederherstellung bestätigt,
+  DCC 1.4.0 weiterhin stabil.
+- [Schreibdiagnose V3](diagnostics/write-v3/README.md): getrennte, explizite
+  Zeitkonfigurationsschritte. NTP-GMT+2 → GMT+1, 24-h-Intervall und Server
+  bleiben gleich; Zeitabgleich beobachten, nicht erzwingen.
+- DST-Setter 1003 aus OCX belegt; Index 4 ist im Client „fünfte Woche“.
+  Firmware-Semantik „letzter Sonntag“ und Ende-Zeitbasis noch ungeklärt.
+  DST nur separat als Kandidat, nicht als nachgewiesene Regel.
+- 18 Offline-Tests bestanden. Reale V3-Zeitkorrektur, Archivgrenzen und
+  tatsächliche Sommerzeitumschaltung noch zu prüfen. Keine 1.4.0-Änderung.
