@@ -83,3 +83,8 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
   tatsächliche saisonale Schaltsemantik bleiben offen. Fünfte Woche ist
   in mehreren Original-Sprachdateien ausdrücklich als fünfte bezeichnet;
   keine Gleichsetzung mit letztem Sonntag ohne Firmware-Nachweis.
+
+## DCC 1.5.0
+- Schreibdiagnose V3.1: 7/8 Praxistests OK, tatsächliche Sommerzeitumschaltung zurückgestellt. ACK 0 und zwei Rückleseprüfungen, unabhängiger Lesetest, Zeitabweichung unter wenigen Sekunden.
+- Zeitkonfiguration in die App integriert; nur bekannte NTP-/DST-Schemata, separate Einzeländerungen, Vorschau und Bestätigung, Schreibprotokoll; keine IPC- oder Systemzeitsetter. Desktop-Scrollbar vereinheitlicht.
+- Gezielter Hardwaretest offen. Sommerzeitumschaltung später lesend beobachten; Aufnahme-/Netzwerk-/Festplatten- und IPC-Änderungen erst nach eigener Validierung.

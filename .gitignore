@@ -24,3 +24,6 @@ DCC_Konfiguration_*.json
 options.json
 dcc_layout.json
 secrets.yaml
+
+dcc_time_audit.json
+DCC_Schreibdiagnose_*.json

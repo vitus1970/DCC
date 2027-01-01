@@ -1,4 +1,4 @@
-# DCC 1.4.0 – Home Assistant OS (Raspberry Pi 5)
+# DCC 1.5.0 – Home Assistant OS (Raspberry Pi 5)
 
 ## Installation und zukünftige Updates über GitHub
 
@@ -6,7 +6,7 @@ Repository: `https://github.com/vitus1970/DCC`
 
 1. **Einstellungen → Apps (je nach HA-Version Add-ons) → App-Store** öffnen.
 2. Im Menü oben rechts **Repositories** wählen; Repository-URL hinzufügen. Alternativ [Repository hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fvitus1970%2FDCC).
-3. **DVR Control Center (DCC)** im Store suchen und die App **DVR Control Center** (1.4.0, aarch64) aus diesem Repository installieren.
+3. **DVR Control Center (DCC)** im Store suchen und die App **DVR Control Center** (1.5.0, aarch64) aus diesem Repository installieren.
 4. App-Optionen konfigurieren, speichern, starten und Log/Weboberfläche prüfen.
 
 Der Supervisor klont das Repository und baut das Image auf dem Pi. Es ist kein separates ZIP nötig; Internetzugriff wird bei der Installation bzw. beim Update benötigt, nicht zur lokalen Nutzung von DCC. Nach der einmaligen Migration werden neue Versionen mit erhöhter Versionsnummer über die HA-App-Store-Updatefunktion angeboten. Die Repository-URL unverändert lassen. Keine automatische Aktualisierung während der Testphase.
@@ -27,11 +27,11 @@ Die lokale App besitzt die ID `local_dvr_control_center`. Die neue App erhält e
 1. Bestehende DCC 1.3.1 sichern; vorherige ZIP behalten.
 2. DCC-App stoppen.
 3. ZIP entpacken und den vollständigen Ordner **dvr_control_center** in der bereits funktionierenden Samba-Freigabe **local_apps** in den bisherigen gleichnamigen App-Ordner kopieren/ersetzen. Keine zweite App anlegen, nicht deinstallieren, /data nicht löschen.
-4. App-Store aktualisieren (Menü → nach Updates suchen), DCC 1.4.0 aktualisieren bzw. neu erstellen, falls angezeigt.
+4. App-Store aktualisieren (Menü → nach Updates suchen), DCC 1.5.0 aktualisieren bzw. neu erstellen, falls angezeigt.
 5. App starten, Log kontrollieren und bisherige HTTP-Adresse öffnen. Bei Bedarf Browser hart neu laden.
 6. Testprotokoll.html lokal öffnen oder TESTPROTOKOLL.md verwenden.
 
-Bei Aktualisierung innerhalb derselben Installationsquelle bleiben App-ID/slug, Port 8080, HA-Optionen und Layoutformat gleich. Namen und Reihenfolge liegen weiter in /data/dcc_layout.json. Die alten Optionen jpeg_width und jpeg_fps bleiben aus Kompatibilitätsgründen erhalten; der reguläre Browserplayer nutzt sie nicht mehr. Keine Änderung der Receiver-Uhr, Aufnahmepläne oder sonstiger Receiver-Einstellungen. Nur lokaler Betrieb. HTTP ohne TLS nur im vertrauenswürdigen LAN/VPN, keine Portweiterleitung. Das Paket enthält nur Code und Dokumentation, keine Kamerabilder oder Zugangsdaten. Docker-Build benötigt wie bisher Netzwerkzugriff auf Basisimage und Paketrepository.
+Bei Aktualisierung innerhalb derselben Installationsquelle bleiben App-ID/slug, Port 8080, HA-Optionen und Layoutformat gleich. Namen und Reihenfolge liegen weiter in /data/dcc_layout.json. Die alten Optionen jpeg_width und jpeg_fps bleiben aus Kompatibilitätsgründen erhalten; der reguläre Browserplayer nutzt sie nicht mehr. Das Update selbst ändert keine Receiver-Uhr, Aufnahmepläne oder sonstigen Receiver-Einstellungen. Zeitänderungen erst nach ausdrücklicher Bestätigung. Nur lokaler Betrieb. HTTP ohne TLS nur im vertrauenswürdigen LAN/VPN, keine Portweiterleitung. Das Paket enthält nur Code und Dokumentation, keine Kamerabilder oder Zugangsdaten. Docker-Build benötigt wie bisher Netzwerkzugriff auf Basisimage und Paketrepository.
 
 ## Live und Wiedergabe: H.264 / fragmentiertes MP4
 | Profil | Quelle Live | Ausgabe (max.) | Kodierung |
@@ -49,7 +49,7 @@ Live: 4/8-Übersicht startet in SD, Einzelansicht in HD. Profil je Kamera manuel
 - Direkte fMP4-Wiedergabe ohne vollständigen Download. HD, SD oder Datenspar vor dem Start wählen. Pause bis 30 s bei begrenztem Puffer; bei längerer Pause neue Receiver-Sitzung, Standbild bleibt bis zum ersten neuen Bild sichtbar.
 - Springen innerhalb des Browserpuffers sofort; außerhalb neue Sitzung ab nächstem decodierbaren Schlüsselbild. Bildrate automatisch; FPS optional manuell. Keine framegenaue Garantie bei Lücken/variabler Bildrate.
 - Geschwindigkeit 0,5×, 1×, 2×, 4× während der Wiedergabe: Browser und experimenteller 303-Abruf werden gemeinsam angepasst. Zielabstand nach letzter Medienantwort: 2 / 1 / 0,5 / 0,25 s. Bei vollem Puffer, Pause oder ausbleibenden Antworten wird gedrosselt. Bei 2×/4× wird vorgepuffert; reicht die Lieferung nicht, wird sichtbar nachgepuffert. Keine Garantie, dass der Receiver dauerhaft 4× liefern kann. Native Geschwindigkeits- und Qualitätsbefehle bleiben unerforscht; keine unbekannten Befehle gesendet. Audio bleibt ignoriert.
-- Rohzeit bleibt Receiver-Zeit; optionaler ±60-Minuten-Vergleich nur für die Anzeige. Eine spätere automatische Synchronisierung erfordert die separate Untersuchung der Receiver-Einstellungen.
+- Rohzeit bleibt Receiver-Zeit; optionaler ±60-Minuten-Vergleich nur für die Anzeige. Zeitkonfiguration separat unter Konfiguration; historische Receiver-Zeit bleibt unverändert.
 - Die Behandlung des beobachteten letzten Aufzeichnungsendes ist defensiv: eine klar erkennbare 303-Antwort mit Status -1 wird nur bei bereits belegter letzter Aufzeichnungssekunde als Ende behandelt. Unbekannte oder frühzeitige Antworten werden nicht verschluckt, sondern als Fehler mit kompakten Headerdiagnosedaten ausgegeben. Der betreffende Praxistest in 1.3.0 war erfolgreich.
 - Mobile Bedienelemente in einem gleichmäßigen Raster; nicht verfügbare Schaltflächen deaktiviert, ein Kontext-Hinweis erklärt den Modus. Vollbild und weitere Playerfunktionen wie bisher.
 
@@ -57,9 +57,11 @@ Live: 4/8-Übersicht startet in SD, Einzelansicht in HD. Profil je Kamera manuel
 - Alle vier Hauptseiten nutzen dieselbe linke Kopfzeile, adaptive Breite (maximal 1600 CSS-Pixel), Navigation, Farben und Steuerelemente. Mobil zweispaltige Hauptnavigation; Inhalte bleiben unterschiedlich entsprechend ihrer Funktion.
 - Kameras befindet sich unter Konfiguration → Kameras. Alte Adresse /settings öffnet weiterhin diesen Bereich. Kameranamen und Reihenfolge werden wie bisher nur in DCC gespeichert.
 - In Konfiguration „Receiver-Daten lesen“ betätigen. Eine lesende Kontrolle (24 Abfragen bei vier Kameras), keine periodische Abfrage; Receiver-Suche/Wiedergabe/Export sperren parallele Konfigurationsabfragen. Live bleibt unabhängig.
-- System, Datum/Uhrzeit, HDD, Wochenplan, Videoqualität und Ereignis-/Kanalstatus. Monatswert nullbasiert. Zeitvergleich mit Browser-Zeitzone zum Abfragezeitpunkt, keine Korrektur des Receivers oder alter Aufzeichnungen. Keine Rate-/Auflösungsinterpretation aus ungeklärten Codes. Fehlende Werte sind als solche gekennzeichnet.
-- Receiver-Einstellungen sind nicht beschreibbar. Einziger Speichervorgang in diesem Menü betrifft lokale DCC-Kameranamen und Reihenfolge.
-- Keine 1.3.2; direkte Aktualisierung 1.3.1 → 1.4.0.
+- System, Datum/Uhrzeit, HDD, Wochenplan, Videoqualität und Ereignis-/Kanalstatus. Monatswert nullbasiert. Zeitvergleich mit Pi-Systemzeit in Europe/Berlin; die reine Leseabfrage ändert nichts. Keine Rate-/Auflösungsinterpretation aus ungeklärten Codes. Fehlende Werte sind als solche gekennzeichnet.
+- Konfiguration → Datum und Uhrzeit → Zeitdaten lesen. NTP-Intervall (24 h/7 Tage), Server (DNS oder IPv4), Zeitzone (GMT+1/+2) oder Sommerzeit (bekannte Kandidaten-/Originalregel) einzeln auswählen. Änderung prüfen, Vorschau bestätigen. Zeitzone und DST nur Dez.–Feb.; NTP-Server und Intervall nur GMT+1 bei plausibler Uhrzeit. Unbekannte Ausgangswerte, abgelaufene Vorschau oder aktive Live-/Archiv-/Exportaufträge verhindern das Schreiben.
+- Alle DCC-Web-Anmeldungen dürfen diese Funktionen nutzen; nur vertrauenswürdiges LAN/VPN. Vor Änderung wichtige Aufnahmen sichern. Eine Zeitkorrektur kann zu doppelten Zeitstempeln führen. Keine direkte Uhrzeitsetzung, keine automatische Wiederholung. Bei unklarer Rücklesung nur neu lesen. Protokoll lokal in /data/dcc_time_audit.json (letzte 100 Ereignisse, keine Servernamen oder Zugangsdaten).
+- IPC-Zeitsynchronisation nicht auslesbar; keine Schreibfunktion. Alle übrigen Receiver-Parameter weiterhin schreibgeschützt. Kameranamen/Reihenfolge bleiben lokal.
+- Upgrade 1.4.0 → 1.5.0 ohne Änderung von Slug, Port, HA-Optionen oder Layout-Datei.
 
 ## MP4-Export separat (unveränderte Originalqualität)
 - Aufnahme wählen, Start/Ende in Sekunden ab Aufnahmebeginn (Endsekunde inkl.), maximal 120 s. Standard erste 120 s oder ganze kurze Aufnahme. Export ist stets Originalcodec/Originalauflösung ohne Neukodierung, unabhängig vom Player-Profil.
@@ -73,5 +75,5 @@ Live: 4/8-Übersicht startet in SD, Einzelansicht in HD. Profil je Kamera manuel
 - Für diese Version genügen gezielte kurze Tests aus dem Testprotokoll. Kein erneuter Dauer- oder Nachttest erforderlich. Im Leerlauf sollte nach 40–60 s kein FFmpeg mehr laufen.
 - Max. 24 serverseitige Live-Fragmente je aktiver Sitzung, Wiedergabequeue max. 8 Fragmente / 8 MiB + Init. Wiedergabe-Sicherheitszeitlimit 30 min; 25 s ohne Wiedergabe-Anfrage führen zur Freigabe; Pause 30 s. Export-Wächter unverändert.
 
-## Rückkehr zu DCC 1.3.1
-App stoppen; voriges DCC-1.3.1-Quellverzeichnis wiederherstellen und App neu erstellen/installieren. Bestehende Konfiguration und /data nicht löschen. Bei Bedarf HA-Sicherung wiederherstellen. Keine Änderung an der bisherigen ZIP.
+## Rückkehr zu DCC 1.4.0
+App stoppen; vorigen DCC-1.4.0-Stand bzw. HA-Sicherung wiederherstellen. Bestehende Konfiguration und /data nicht löschen. Ein App-Rollback macht bereits gespeicherte Receiver-Zeiteinstellungen nicht rückgängig.

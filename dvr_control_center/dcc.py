@@ -184,9 +184,10 @@ from dcc_layout import Layout
 from dcc_pages import SETTINGS
 from dcc_ui import page as ui_page
 from dcc_config_read import receiver_report
+from dcc_time import TimeConfig, TimeError, Rejected
 from dcc_archive import Archive, ArchiveError, safe_range
 ARCHIVE_PAGE=ui_page(Path(__file__).with_name("dcc_archive.html").read_bytes(),"/playback")
-PAGE = r'''<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DVR Control Center 1.4.0</title><style>
+PAGE = r'''<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DVR Control Center 1.5.0</title><style>
 body{background:#10151d;color:#e8edf5;font:16px system-ui;margin:0}main{max-width:1600px;margin:auto;padding:20px}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#grid.single{grid-template-columns:1fr}.cam{background:#19212c;border-radius:12px;padding:12px;min-width:0}.cam img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#080b10;display:block;cursor:pointer}.bar{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}button{background:#303c4c;color:white;border:0;border-radius:6px;padding:9px;cursor:pointer}small{color:#aab8ca}.cam:fullscreen{display:flex;flex-direction:column;justify-content:center}.cam:fullscreen img{max-height:85vh}[hidden]{display:none!important}@media(max-width:650px){#grid{grid-template-columns:1fr}}.bar{flex-wrap:wrap}.bar select{max-width:100%;background:#303c4c;color:white;border:0;padding:10px;border-radius:6px}button:disabled{opacity:.42;cursor:not-allowed}video{cursor:pointer}#system{background:#19212c;padding:16px;border-radius:12px;margin:12px 0}#system pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px system-ui}@media(max-width:650px){main{padding:10px}h1{font-size:22px}.cam{padding:8px}button,select{min-height:44px}}*{box-sizing:border-box}body{background:#10151d;color:#e8edf5;font:16px system-ui;margin:0}main{max-width:1600px;margin:auto;padding:20px}.top{margin-bottom:20px;border-bottom:1px solid #344154;padding-bottom:16px}.top h1{font-size:25px;margin:0 0 16px}.top small,small{color:#aab8ca}nav{display:flex;gap:8px;flex-wrap:wrap}nav a,button{background:#303c4c;color:#fff;text-decoration:none;border:0;border-radius:8px;padding:12px;cursor:pointer;font:inherit}nav .active{background:#285487}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.tile,.panel{background:#19212c;border-radius:12px;padding:16px;min-width:0}.tile span{display:block;color:#aab8ca;font-size:13px}.tile strong{display:block;font-size:25px;margin-top:8px;font-variant-numeric:tabular-nums}.panel{margin-top:16px}.line{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #344154;padding:10px 0}.good{color:#75d9a1}.warn{color:#f5bd71}canvas{width:100%;height:210px;display:block}h2{font-size:19px} @media(max-width:650px){main{padding:10px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile strong{font-size:20px}}</style><main><!--DCC_HEADER--><p><button id="back" hidden>Alle Kameras</button> <span id="overall"></span> <select id="layoutSize"><option value="4" selected>4 Kameras</option><option value="8">8 Kameras</option></select> <label id="gridProfileLabel">Übersicht <select id="gridProfile"><option value="sd" selected>SD</option><option value="eco">Datenspar</option><option value="hd">HD</option></select></label> <button id="prev" hidden>Vorherige</button> <button id="next" hidden>Nächste</button></p><button id="sysbtn" hidden>Systemmonitor</button><section id="system" hidden><h2>Systemmonitor</h2><pre id="stats">Warte auf Messwerte</pre><small>CPU: ps-Schätzung, auf alle Kerne normiert. RAM: RSS-Summe, ggf. gemeinsam genutzte Seiten mehrfach. Netzwerk: Medienpakete / Video-HTTP-Nutzdaten ohne Protokoll-Overhead. Alter: letzte Serverausgabe, keine Ende-zu-Ende-Latenz.</small></section><div id="grid"></div><p><small>Nur lokal · Keine Aufzeichnung · H.264 · Profile pro Kamera</small></p></main><script>
 const clientId=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16)).join('-');
 const grid=document.querySelector('#grid'),back=document.querySelector('#back'),cards=new Map();let selected=null,viewEpoch=0; const modes=new Map();let order=[],page=0,size=4;const cameraNames=new Map();const visible=()=>order.slice(page*size,(page+1)*size);function navButtons(){let one=selected!==null;document.querySelector('#layoutSize').hidden=one;document.querySelector('#gridProfileLabel').hidden=one;document.querySelector('#overall').hidden=one;let i=selected!==null?order.indexOf(selected):page;for(const [id,d] of [['prev',-1],['next',1]]){let b=document.querySelector('#'+id);const target=order[i+d];b.hidden=!one||target===undefined;b.disabled=target===undefined;if(target!==undefined)b.textContent=(d<0?"‹ ":"")+(cameraNames.get(target)||("Kamera "+target))+(d>0?" ›":"")}}function refreshView(){navButtons();viewEpoch++;modes.clear();for(const [n,c] of cards){c.hidden=selected!==null?n!==selected:!visible().includes(n);c.querySelector(".zoom").hidden=selected!==n;c.state={...c.state,needed:false}}grid.style.gridTemplateColumns=selected!==null?'1fr':size===8&&innerWidth>1000?'repeat(4,minmax(0,1fr))':innerWidth>650?'repeat(2,minmax(0,1fr))':'1fr'}document.querySelector('#layoutSize').onchange=e=>{size=Number(e.target.value);page=0;selected=null;back.hidden=true;refreshView()};document.querySelector('#gridProfile').onchange=()=>{modes.clear();viewEpoch++;for(const c of cards.values())c.state={...c.state,needed:false}};window.addEventListener('resize',()=>{grid.style.gridTemplateColumns=selected!==null?'1fr':size===8&&innerWidth>1000?'repeat(4,minmax(0,1fr))':innerWidth>650?'repeat(2,minmax(0,1fr))':'1fr'});function move(d){if(selected!==null){let i=order.indexOf(selected)+d;if(i>=0&&i<order.length)focus(order[i]);return}if(size===1){page=Math.max(0,Math.min(order.length-1,page+d));refreshView()}}document.querySelector('#prev').onclick=()=>move(-1);document.querySelector('#next').onclick=()=>move(1);
@@ -251,7 +252,7 @@ for(const id of ['hours','interval','retention'])el(id).onchange=()=>{if(id==='h
 el('apply').onclick=async()=>{if(applying||!dirty)return;const wanted={view:+el('hours').value,interval:+el('interval').value,hours:+el('retention').value};if(wanted.hours<savedRetention&&!confirm('Ältere Messpunkte werden gelöscht. Aufbewahrung verkürzen?'))return;applying=true;++historyEpoch;settingsUI();try{await postHistory('/history/config',{interval:wanted.interval,hours:wanted.hours});appliedHours=wanted.view;savedInterval=wanted.interval;savedRetention=wanted.hours;dirty=false;viewEdited=false;syncSettings();rows.length=0;historyData=null;draw()}catch(e){alert('Einstellung fehlgeschlagen: '+e.message)}finally{applying=false;settingsUI();await loadHistory()}};
 settingsUI();
 el('clear').onclick=async()=>{if(confirm('Serververlauf für alle Browser löschen?')){try{await postHistory('/history/reset',{});await loadHistory()}catch(e){alert('Reset fehlgeschlagen')}}};
-el('export').onclick=async()=>{try{const hours=appliedHours;const r=await fetch('/history.csv?hours='+hours);if(!r.ok)throw Error(r.status);const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download='DCC_1.4.0_Messwerte-'+hours+'h.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){alert('Export fehlgeschlagen')}};
+el('export').onclick=async()=>{try{const hours=appliedHours;const r=await fetch('/history.csv?hours='+hours);if(!r.ok)throw Error(r.status);const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download='DCC_1.5.0_Messwerte-'+hours+'h.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){alert('Export fehlgeschlagen')}};
 async function poll(){try{const r=await fetch('/metrics?monitor='+token,{cache:'no-store'});if(r.status===401){location.reload();return}if(!r.ok)throw Error(r.status);render(await r.json())}catch(e){el('state').textContent='Messung nicht verfügbar';el('state').className='warn'}finally{setTimeout(poll,2000)}}poll();loadHistory();setInterval(loadHistory,10000);window.addEventListener('resize',draw);
 </script></html>'''.encode()
 
@@ -260,13 +261,14 @@ MONITOR=ui_page(MONITOR,"/monitor")
 
 class StreamPool:
     def __init__(self,args,names):
-        self.args=args; self.names=names; self.lock=threading.RLock(); self.clients={}; self.states={}; self.workers={}; self.last_used={}; self.closed=False
+        self.args=args; self.names=names; self.lock=threading.RLock(); self.clients={}; self.states={}; self.workers={}; self.last_used={}; self.closed=False; self.configuring=False
         for ch,name in names.items():
             for n,profile in enumerate(('hd','sd','eco')):
                 key=ch*3+n; st=State(ch,name); st.profile=profile; st.desired=0 if profile=='hd' else 1; st.transport_reason='H.264 / '+profile.upper(); st.fixed=True; st.stop.set(); st.status='Inaktiv'; self.states[key]=st
         self.thread=threading.Thread(target=self.sweep,daemon=True); self.thread.start()
     def update(self,token,focus,modes,visible=None):
         with self.lock:
+            if self.configuring: return set()
             keys={ch*3+('hd','sd','eco').index(modes.get(ch,'hd' if focus==ch else 'sd')) for ch in self.names if (focus is None or focus==ch) and (visible is None or ch in visible)}
             self.clients[token]=(time.monotonic(),keys); self.reconcile(); return keys
     def release(self,token):
@@ -303,6 +305,8 @@ class StreamPool:
 def handler(pool, credential=None, archive=None):
     states=pool.states
     sessions={}; auth_lock=threading.Lock(); stream_csrf=secrets.token_urlsafe(24)
+    time_csrf=secrets.token_urlsafe(32)
+    time_config=TimeConfig(pool.args,pool.layout.path.with_name("dcc_time_audit.json")) if hasattr(pool,"layout") else None
     started=time.monotonic(); lock=threading.Lock(); clients={}; previous={}; totals=[0,0,0,0]; last_sample=[None]; cached=[None]
     def metrics():
         with lock:
@@ -362,7 +366,7 @@ def handler(pool, credential=None, archive=None):
                     return round(sum(max(0,current[i][1]-old[1][i][1]) for i in ids)/hz/(stamp-old[0])/cores*100,2)
                 result.update(python_cpu=interval(pids[:1]),ffmpeg_cpu=interval(list(set(pids[1:]))),cpu_method='Intervall')
             else: result['cpu_method']='ps-Laufzeitmittel'
-            result.update(playback_jobs=playback['playback_jobs'],playback_cached=playback['playback_cached'],version='1.4.0',mp4_streams=sum(bool(r['pid']) and r['transport']=='mp4' for r in rows),jpeg_streams=sum(bool(r['pid']) and r['transport']=='jpeg' for r in rows),sd_streams=sum(bool(r['pid']) and r['profile']=='sd' for r in rows),hd_streams=sum(bool(r['pid']) and r['profile']=='hd' for r in rows))
+            result.update(playback_jobs=playback['playback_jobs'],playback_cached=playback['playback_cached'],version='1.5.0',mp4_streams=sum(bool(r['pid']) and r['transport']=='mp4' for r in rows),jpeg_streams=sum(bool(r['pid']) and r['transport']=='jpeg' for r in rows),sd_streams=sum(bool(r['pid']) and r['profile']=='sd' for r in rows),hd_streams=sum(bool(r['pid']) and r['profile']=='hd' for r in rows))
             result.update(eco_streams=sum(bool(r['pid']) and r['profile']=='eco' for r in rows),transcoded_streams=sum(bool(r['pid']) and r['transcoded'] for r in rows),live_errors=sum(r['errors'] for r in rows),playback_profile=playback.get('playback_profile'),playback_source_codec=playback.get('playback_source_codec'),playback_output_codec=playback.get('playback_output_codec'))
             pp=playback['playback_pids']
             result.update(playback_streams=playback['playback_streams'],playback_exports=playback['playback_exports'],
@@ -434,6 +438,8 @@ def handler(pool, credential=None, archive=None):
                     sessions[token]=now+43200
                 self.send_response(303); self.send_header('Location','/'); self.send_header('Set-Cookie','dcc_session='+token+'; Path=/; HttpOnly; SameSite=Strict'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length','0'); self.end_headers(); return
             if not self.authorized(): self.send(b'{}',code=401); return
+            if self.path in ('/configuration/time/preview','/configuration/time/apply'):
+                self.time_post(); return
             if self.path in ('/history/reset','/history/config'):
                 if self.headers.get('Origin') not in (None,'http://'+self.headers.get('Host','')): self.send_error(403); return
                 try:
@@ -475,6 +481,8 @@ def handler(pool, credential=None, archive=None):
             if path=='/playback': self.send(ARCHIVE_PAGE,'text/html; charset=utf-8'); return
             if path.startswith('/archive/'): self.archive_get(); return
             if path in ('/settings','/configuration'): self.send(SETTINGS,'text/html; charset=utf-8'); return
+            if path in ('/configuration/time','/configuration/time/audit'):
+                self.time_get(path); return
             if path=='/configuration/read':
                 if archive is None or getattr(pool.args,'replay',None):
                     self.send(json.dumps(dict(error='Receiver-Diagnose im Offline-Betrieb nicht verfügbar')).encode(),code=503);return
@@ -545,6 +553,63 @@ def handler(pool, credential=None, archive=None):
             with s.cv: jpeg,seq=s.jpeg,s.seq
             if jpeg is None or self.path.endswith('?after='+str(seq)): self.send(b'',code=204); return
             self.send(jpeg,'image/jpeg',seq=seq)
+        def time_error(self,e):
+            code=e.status if isinstance(e,TimeError) else 502
+            msg=str(e) if isinstance(e,TimeError) else 'Zeitkonfiguration nicht verfügbar: '+type(e).__name__
+            self.send(json.dumps(dict(error=msg),ensure_ascii=False).encode(),code=code)
+        def time_available(self):
+            if time_config is None or archive is None or getattr(pool.args,'replay',None):
+                raise TimeError('Receiver-Konfiguration im Offline-Betrieb nicht verfügbar.',503)
+        def time_get(self,path):
+            try:
+                self.time_available()
+                if path.endswith('/audit'):
+                    self.send(json.dumps(time_config.audit.read(),ensure_ascii=False).encode()); return
+                if not archive.device.acquire(False): raise TimeError('Receiver beschäftigt. Bitte später erneut lesen.',409)
+                try: result=time_config.read()
+                finally: archive.device.release()
+                result.update(csrf=time_csrf,write_enabled=credential is not None)
+                self.send(json.dumps(result,ensure_ascii=False).encode())
+            except (TimeError,OSError,EOFError,ValueError,TypeError,KeyError,ET.ParseError,Rejected) as e:
+                self.time_error(e)
+        def time_post(self):
+            try:
+                self.time_available()
+                if credential is None: raise TimeError('Schreiben erfordert DCC-Anmeldung.',403)
+                if self.headers.get('Origin') not in (None,'http://'+self.headers.get('Host','')):
+                    raise TimeError('Unzulässiger Ursprung.',403)
+                if self.headers.get('Content-Type','').split(';')[0].strip().lower()!='application/json':
+                    raise TimeError('JSON erforderlich.',400)
+                n=int(self.headers.get('Content-Length','0'))
+                if not 0<n<=4096: raise TimeError('Ungültige Anfrage.')
+                data=json.loads(self.rfile.read(n))
+                if not isinstance(data,dict) or not isinstance(data.get('csrf'),str) or not hmac.compare_digest(data.pop('csrf'),time_csrf):
+                    raise TimeError('Ungültige Bestätigung.',403)
+                owner=SimpleCookie(self.headers.get('Cookie',''))['dcc_session'].value
+                apply=self.path.endswith('/apply')
+                if apply and set(data)!= {'token','confirmed'}: raise TimeError('Ungültige Bestätigung.')
+                if not archive.device.acquire(False): raise TimeError('Receiver beschäftigt (Wiedergabe, Suche oder Export).',409)
+                guarded=False
+                try:
+                    if apply:
+                        with archive.lock:
+                            if any(j.state in ('capture','mux','compat') for j in archive.jobs.values()):
+                                raise TimeError('Export läuft. Bitte erst beenden.',409)
+                        with pool.lock:
+                            if pool.configuring or any(keys for _,keys in pool.clients.values()) or any(w.is_alive() for w in pool.workers.values()):
+                                raise TimeError('Alle Liveansichten schließen und ca. 30 Sekunden warten.',409)
+                            pool.configuring=True; guarded=True
+                        result=time_config.apply(owner,data['token'],data['confirmed'])
+                        if result.get('write_attempted'):
+                            with archive.lock: archive.cache.clear(); archive.months.clear()
+                    else: result=time_config.preview(owner,data)
+                finally:
+                    if guarded:
+                        with pool.lock: pool.configuring=False
+                    archive.device.release()
+                self.send(json.dumps(result,ensure_ascii=False).encode())
+            except (TimeError,OSError,EOFError,ValueError,TypeError,KeyError,ET.ParseError,Rejected) as e:
+                self.time_error(e)
         def archive_error(self,e):
             code=e.status if isinstance(e,ArchiveError) else 400 if isinstance(e,(ValueError,TypeError,KeyError)) else 502
             msg=str(e) if isinstance(e,ArchiveError) else 'Ungültige Anfrage oder Receiver-Antwort' if code==400 else 'Receiver-/Archivfehler: '+type(e).__name__
@@ -790,7 +855,7 @@ def run_live(args,state):
     state.update('Beendet')
 
 def main():
-    p=argparse.ArgumentParser(description='DVR Webplayer 1.4.0'); p.add_argument('--jpeg',action='store_true'); p.add_argument('--host',default=HOST); p.add_argument('--port',type=int,default=8080); p.add_argument('--replay',type=Path); p.add_argument('--self-test',type=Path,metavar='BIN'); p.add_argument("--channels",default="1,2,3,4"); p.add_argument("--names",default="Kamera 1,Kamera 2,Kamera 3,Kamera 4"); p.add_argument("--width",type=int,default=960); p.add_argument("--fps",type=int,default=8); p.add_argument('--listen',default='127.0.0.1',help='Lokale Bind-Adresse; LAN erfordert Web-Passwort'); p.add_argument('--web-user',default='viewer'); p.add_argument('--ha-options',type=Path); args=p.parse_args()
+    p=argparse.ArgumentParser(description='DVR Webplayer 1.5.0'); p.add_argument('--jpeg',action='store_true'); p.add_argument('--host',default=HOST); p.add_argument('--port',type=int,default=8080); p.add_argument('--replay',type=Path); p.add_argument('--self-test',type=Path,metavar='BIN'); p.add_argument("--channels",default="1,2,3,4"); p.add_argument("--names",default="Kamera 1,Kamera 2,Kamera 3,Kamera 4"); p.add_argument("--width",type=int,default=960); p.add_argument("--fps",type=int,default=8); p.add_argument('--listen',default='127.0.0.1',help='Lokale Bind-Adresse; LAN erfordert Web-Passwort'); p.add_argument('--web-user',default='viewer'); p.add_argument('--ha-options',type=Path); args=p.parse_args()
     config=None
     if args.ha_options:
         try:

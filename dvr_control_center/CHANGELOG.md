@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.5.0 – 2027-01-01
+- Einheitliche Scrollbar-Reserve für alle Hauptseiten.
+- Datum und Uhrzeit: Pi-Zeit (Europe/Berlin), NTP-Intervall/Server, GMT+1/+2, bekannte Sommerzeitprofile.
+- Bestätigte, zeitlich begrenzte Vorschau; genau ein Schreibbefehl, unabhängiges Rücklesen und lokales Protokoll.
+- IPC-Zeitsynchronisation nicht auslesbar, keine direkte Uhrzeitsetzung; übrige Receiver-Einstellungen weiterhin lesend.
+- Sommerzeit-Kandidat und neuer NTP-Server noch nicht vollständig praktisch verifiziert.
+- App-Optionen und Medienverarbeitung unverändert.
+
 ## 1.4.0 – 2026-12-30
 - Einheitliche Navigation und responsive Gestaltung aller Hauptseiten.
 - Kameranamen und Reihenfolge unter Konfiguration.

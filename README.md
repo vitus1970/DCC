@@ -3,11 +3,11 @@
 Lokale Receiver-Verwaltung und Videoüberwachung für Home Assistant OS (Raspberry Pi 5 / aarch64). Keine Cloud-Anbindung erforderlich. Zugriff im eigenen LAN oder über VPN; keine Portweiterleitung.
 
 ## Stand
-DCC 1.4.0 ist der neue offline geprüfte Entwicklungsstand; DCC 1.3.1 bleibt der zuletzt praktisch getestete App-Stand. Live- und Archivwiedergabe mit H.264/fMP4, SD/HD/Datenspar, gemeinsam genutzte Live-Streams, Aufnahmekalender, Zeitleiste, Original-MP4-Export, browserunabhängiger Systemmonitor und CSV-Export. Konfigurationsdiagnose V2 (am Receiver bestätigt) und V3 (24/24 Abfragen am Receiver bestätigt) sind getrennt zur Receiver-Konfiguration vorhanden; DCC 1.4.0 integriert die Leseabfragen, vereinheitlicht die Navigation und verschiebt Kameranamen/Reihenfolge unter Konfiguration. Die App selbst verändert keine Receiver-Einstellungen.
+DCC 1.5.0 ist der neue offline geprüfte Entwicklungsstand. DCC 1.4.0 und die separaten Schreibdiagnosen V3.0/V3.1 sind am realen Receiver praktisch bestätigt. Live- und Archivwiedergabe, H.264, SD/HD/Datenspar, Kalender, Original-MP4-Export und Systemmonitor bleiben erhalten. Neu: Zeitkonfiguration mit Pi-Systemzeit, expliziter Vorschau, Bestätigung, zwei Rücklesekontrollen und lokalem Änderungsprotokoll. Nur einzeln freigegebene Zeitparameter können geändert werden; alle anderen Receiver-Konfigurationen bleiben lesend. Die Sommerzeit-Schaltsemantik und ein neuer NTP-Server sind im Praxistest noch nicht vollständig bestätigt.
 
 - [Installation und Update](INSTALLATION.md)
 - [Gezieltes Testprotokoll](TESTPROTOKOLL.md)
-- [Offline-Prüfbericht der Version 1.4.0](PRUEFBERICHT.md)
+- [Offline-Prüfbericht der Version 1.5.0](PRUEFBERICHT.md)
 - [Entwicklungsplan und Protokollstand](ROADMAP.md)
 - [Schreibdiagnose V3.1 – Sommerzeit](diagnostics/write-v3.1/README.md)
 - [Schreibdiagnose V3.0](diagnostics/write-v3/README.md)
@@ -36,9 +36,10 @@ python3 -m unittest -v
 node test_player_logic.js
 node test_monitor_logic.js
 TZ=Europe/Berlin node test_config_logic.js
+node test_time_ui.js
 ```
 
 Die optionalen Tests mit Original-BIN-Dateien werden ohne privat bereitgestellte Testdateien übersprungen. Für Tests mit eigenen Aufzeichnungen siehe die Testmodule (Umgebungsvariablen DCC_TEST_PLAYBACK, DCC_TEST_CATALOGUE bzw. lokal ignorierter Ordner inputs/). Keine privaten Medien oder Logs im Repository ablegen.
 
 ## Repository-Import
-Quellcode-Stand der Version 1.4.0 und separate Diagnosewerkzeuge. Aus Datenschutzgründen wurden die vorgegebenen privaten IP-Adressen und Kameranamen durch neutrale Beispiele ersetzt; Die vorherigen Versionen bleiben über die Git-Historie und die bisherigen Installations-ZIPs verfügbar. Kein Receiver-Firmwarecode, keine CAB/DLL, keine privaten Diagnosedaten oder Zugangsdaten. Die bestehenden lokalen Installations-ZIPs bleiben unverändert.
+Quellcode-Stand der Version 1.5.0 und separate Diagnosewerkzeuge. Aus Datenschutzgründen wurden die vorgegebenen privaten IP-Adressen und Kameranamen durch neutrale Beispiele ersetzt; Die vorherigen Versionen bleiben über die Git-Historie und die bisherigen Installations-ZIPs verfügbar. Kein Receiver-Firmwarecode, keine CAB/DLL, keine privaten Diagnosedaten oder Zugangsdaten. Die bestehenden lokalen Installations-ZIPs bleiben unverändert.

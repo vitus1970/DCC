@@ -1,16 +1,17 @@
-# DCC 1.4.0 – Offline-Prüfbericht
+# DCC 1.5.0 – Offline-Prüfbericht
 
 ## Erfolgreich
-- 35 Python-Tests, inklusive Original-BIN-Daten für Live HD/SD/Datenspar und Archiv, authentifizierte HTTP-Integration, Originalexport, Stop und Pausenfreigabe. 35/35 nach Korrektur der Freigabereihenfolge der Konfigurationssperre.
-- Node.js: Player-Logik, Monitor-Entwurfs-/Übernehmen-Verhalten einschließlich verspäteter Serverantwort, unabhängiger Anzeigezeitraum, CSV-Dateinamen 1 h/24 h; Konfigurations-UI-Logik (Datum, Status, Festplatte, Untermenü).
-- Gemeinsamer Header in allen vier serverseitig gerenderten HTML-Seiten, jeweils genau ein aktiver Hauptmenüpunkt, Kameras nicht mehr im Hauptmenü. JS-Syntax aller Seiten geprüft.
-- Neue Konfigurationsroute: Login erforderlich, keine Abfrage beim Seitenöffnen, Sperre gegen Archivkonkurrenz, Freigabe bei Erfolg und Fehler; bestehendes Layout-Format erhalten.
-- V3-JSON-Feldwerte offline geprüft; Kalenderzeit mit nullbasiertem Monatswert plausibel interpretiert. Statusfelder aus V3 bleiben Rohwerte.
-- App-Slug, Port, HA-Schema und Datenpfad bleiben gleich. Keine Receiver-Schreibbefehle ergänzt.
+- 56 Python-Tests einschließlich Original-BIN-Daten für Live HD/SD/Datenspar und Archiv, authentifizierter HTTP-Integration, Originalexport und Ressourcenfreigabe. Davon 21 neue Zeitkonfigurationstests.
+- Vier Node.js-Testskripte für Player, Monitor, Konfiguration und Zeitdialog (Vorschau, Abbruch, Bestätigung und Rücklesen).
+- Zeitprotokoll mit simuliertem Receiver: ausschließlich bestätigte Lese- und Schreibbefehle; unveränderte restliche XML-Felder; Vorschauablauf, falsche Anmeldung, CSRF, konkurrierende Aufträge, geänderter Ausgangszustand, einmalige Bestätigung, Fehlerbehandlung und lokales Audit.
+- Einheitliche Header und stabile Scrollbar-Breite; App-Slug, Port, HA-Optionen und Kamera-Layoutformat erhalten.
+- Die Originalaufnahmen und privaten Diagnoseberichte werden nicht veröffentlicht.
 
-## Noch offen
-- Visuelle Browserprüfung: Chromium-Programm in dieser Umgebung nicht startbar (fehlende lokale Browser-Binärdatei). Der optionale Prüfcode check_ui_140.py ist enthalten, lief hier nicht erfolgreich. Mac/iPhone und reale HAOS-Installation bleiben Praxistest.
-- Receiver-Konfigurationsintegration wurde simuliert; V3 dagegen ist am echten Receiver erfolgreich bestätigt. Keine Verbindung zum realen Receiver in der Offline-Prüfung.
-- Keine automatische Zeitsynchronisation, keine Änderung der Aufnahmeregeln, keine Änderung der nativen Qualität oder Geschwindigkeit. Unbekannte Werte werden ausdrücklich nicht als gemessene Medienparameter interpretiert.
+## Praxistest offen
+- Keine reale Receiver-Verbindung oder HAOS-Installation für 1.5.0. Schreibdiagnosen V2.0, V3.0 und V3.1 wurden vom Nutzer am Receiver bestätigt (Intervall, Zeitzone, gespeicherte Sommerzeitregel).
+- Sommerzeitumschaltung selbst und insbesondere die Bedeutung der fünften/letzten Woche und der Endzeit bleiben offen. Keine automatische Korrektur historischer Aufzeichnungen.
+- Neuer NTP-Server noch nicht am echten Gerät getestet. NTP muss bereits aktiv sein; IPC-Zeitsynchronisation ist nicht auslesbar und bleibt ohne Schreibfunktion.
+- Visueller Browsercheck nicht ausführbar, da Chromium in der Testumgebung nicht startet. Das Layout ist statisch geprüft; tatsächliche Darstellung auf Mac und iPhone bleibt Praxistest.
+- Kein automatischer Zeit-Schreibdienst; keine Schreibfunktionen für Aufnahme, Netzwerk, HDD oder Kameraeinstellungen.
 
-Nur gezielte Praxistests aus TESTPROTOKOLL.md oder Testprotokoll.html, kein erneut angeforderter Langzeittest.
+Nur gezielte Praxistests aus TESTPROTOKOLL.md oder Testprotokoll.html; kein erneuter Langzeittest.

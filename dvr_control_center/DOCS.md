@@ -23,6 +23,8 @@ Nach dem Wechsel die neue GitHub-App über Home Assistant aktualisieren. Vor dem
 - `channels`, `names`: kommagetrennte Kanalnummern und Namen in derselben Reihenfolge.
 - `jpeg_width`, `jpeg_fps`: bestehende Kompatibilitätsoptionen.
 - Kameranamen und Anzeige-Reihenfolge lassen sich zusätzlich im DCC-Menü speichern.
-- Receiver-Konfiguration in 1.4.0 ist ausschließlich lesend.
+- Konfiguration → Datum und Uhrzeit: Zeitdaten ausdrücklich lesen, einen freigegebenen Wert wählen, Änderung prüfen und bestätigen. Zwei neue Sitzungen kontrollieren NTP/DST/Systemwerte. Bei Fehler nur neu lesen. Zeitkonfiguration kann Auswirkungen auf Aufnahmezeitstempel haben; wichtige Clips vorher sichern, alle Live-/Wiedergabe-/Exporttabs schließen.
+- GMT+1/+2 und die bekannten DST-Regeln nur Dezember–Februar; NTP-Intervall 24 h/7 Tage, Server als DNS/IPv4 (neuer Server noch hardwareseitig zu validieren). NTP-Aktivierung und IPC-Synchronisation nicht schreibbar. Sommerzeit-Kandidat noch unbewiesen. Alle angemeldeten DCC-Benutzer dürfen Zeitparameter ändern; keine Internetfreigabe.
+- Änderungsprotokoll: bis zu 100 lokale Ereignisse in /data/dcc_time_audit.json, ohne Kennungen/Zugangsdaten/NTP-Servernamen.
 
 Weitere Informationen: [Installation und Update](https://github.com/vitus1970/DCC/blob/main/INSTALLATION.md), [Testprotokoll](https://github.com/vitus1970/DCC/blob/main/TESTPROTOKOLL.md).

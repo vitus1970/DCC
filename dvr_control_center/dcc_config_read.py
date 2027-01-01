@@ -6,6 +6,7 @@ import socket
 import struct
 import time
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 H = struct.Struct('<8I')
 MAGIC = 0x55AA5A5A
@@ -108,7 +109,7 @@ def inventory(cmd,status,body,channel=None):
     return item
 
 def clock_sample(item, before, after, elapsed):
-    local=(before+(after-before)/2).astimezone()
+    local=(before+(after-before)/2).astimezone(ZoneInfo("Europe/Berlin"))
     result=dict(local_reference=local.isoformat(),rtt_ms=round(elapsed*1000,1),
                 receiver_wall_time=None,offset_seconds=None,reference_utc=local.astimezone(dt.timezone.utc).isoformat())
     try:
@@ -144,7 +145,7 @@ def collect(sock,user,password,channels):
     if node is None:raise ValueError('Login-Antwort fehlt')
     sid=int(node.attrib['login_id'])
     if not 0<=sid<=0xffffffff:raise ValueError('Sitzungskennung ungueltig')
-    report=dict(version='1.4.0',created_local=dt.datetime.now().astimezone().isoformat(),
+    report=dict(version='1.5.0',created_local=dt.datetime.now().astimezone().isoformat(),
                 commands=[],complete=False,core_complete=False,transport_complete=False,
                 read_only=True,clock_samples=[],status_probe='not_attempted')
     queries=[(cmd,0,None) for cmd in GLOBAL]+[(cmd,1<<(c-1),c) for c in channels for cmd in CHANNEL]+[(1000,0,None),(STATUS_CMD,None,None)]

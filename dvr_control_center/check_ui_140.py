@@ -60,11 +60,11 @@ def run():
         assert page.locator('#retention').input_value()=='1'
         page.locator('#apply').click();page.wait_for_function("appliedHours===1&&!applying")
         with page.expect_download() as dl:page.locator('#export').click()
-        assert dl.value.suggested_filename=='DCC_1.4.0_Messwerte-1h.csv'
+        assert dl.value.suggested_filename=='DCC_1.5.0_Messwerte-1h.csv'
         page.select_option('#interval','5');page.select_option('#retention','24')
         page.locator('#apply').click();page.wait_for_function("appliedHours===24&&!applying")
         with page.expect_download() as dl:page.locator('#export').click()
-        assert dl.value.suggested_filename=='DCC_1.4.0_Messwerte-24h.csv'
+        assert dl.value.suggested_filename=='DCC_1.5.0_Messwerte-24h.csv'
         browser.close()
     print('Chromium: 4 Seiten bei 1591/390/320 px, gleiche Header, kein horizontaler Überlauf, lokale Kamerareihenfolge, Abruf nur per Klick, Monitor 1h/24h und CSV: OK')
 
