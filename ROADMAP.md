@@ -39,3 +39,13 @@
 7. Weitere Optionen: synchronisierte Mehrkamera-Wiedergabe, Audio, Ereignisanzeige, Kameratour.
 
 Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative Laufzeit weiter untersuchen. FRITZ!Box nicht als Zielhardware. Keine Cloud-Abhängigkeit, Formatierung, Werksreset oder Firmware-Update in dieser Entwicklungsphase.
+
+## DCC 1.4.0 – Praxistest und Schreibdiagnose V1
+- 11/12 Testfälle OK; Desktop-Konfigurationsseite springt geringfügig nach links,
+  mobile Darstellung OK. Einheitliche Ausrichtung später korrigieren.
+- Systemmonitor: unabhängiger Anzeige-/CSV-Zeitraum pro Tab akzeptiert.
+- Separate [Schreibdiagnose V1](diagnostics/write-v1/README.md): NTP-Setter 1005
+  aus Originalclient belegt, ausschließlich identischer Datensatz mit ausdrücklicher
+  Freigabe und Rücklesen; keine automatischen Änderungen im Add-on.
+- Erst nach Praxistest: reversible Einzelwertänderung, dann kontrollierte
+  Zeitzonen-/Sommerzeit-/NTP-Korrekturen. Keine Langzeitregression vorgesehen.
