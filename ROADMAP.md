@@ -71,3 +71,15 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
   DST nur separat als Kandidat, nicht als nachgewiesene Regel.
 - 18 Offline-Tests bestanden. Reale V3-Zeitkorrektur, Archivgrenzen und
   tatsächliche Sommerzeitumschaltung noch zu prüfen. Keine 1.4.0-Änderung.
+
+## Schreibdiagnose V3.1
+- V3.0-Praxistest: 6 von 7 Prüfungen bestanden, Sommerzeit zurückgestellt.
+  GMT+1 mit ACK 0 und unabhängiger Kontrolle bestätigt, Uhr innerhalb weniger
+  Sekunden der Referenz; alte und neue Aufzeichnungen abspielbar.
+- [Schreibdiagnose V3.1](diagnostics/write-v3.1/README.md): nur DST-Setter 1003,
+  Kalenderreferenz und zwei unabhängige Rückleseprüfungen, getrennte freiwillige
+  Wiederherstellung. Kein Uhrzeit- oder NTP-Setter; DCC 1.4.0 unverändert.
+- 24 Offline-Tests bestanden. Hardware-Bestätigung des Kandidaten und
+  tatsächliche saisonale Schaltsemantik bleiben offen. Fünfte Woche ist
+  in mehreren Original-Sprachdateien ausdrücklich als fünfte bezeichnet;
+  keine Gleichsetzung mit letztem Sonntag ohne Firmware-Nachweis.
