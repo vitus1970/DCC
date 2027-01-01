@@ -145,7 +145,7 @@ def collect(sock,user,password,channels):
     if node is None:raise ValueError('Login-Antwort fehlt')
     sid=int(node.attrib['login_id'])
     if not 0<=sid<=0xffffffff:raise ValueError('Sitzungskennung ungueltig')
-    report=dict(version='1.5.0',created_local=dt.datetime.now().astimezone().isoformat(),
+    report=dict(version='1.5.1',created_local=dt.datetime.now().astimezone().isoformat(),
                 commands=[],complete=False,core_complete=False,transport_complete=False,
                 read_only=True,clock_samples=[],status_probe='not_attempted')
     queries=[(cmd,0,None) for cmd in GLOBAL]+[(cmd,1<<(c-1),c) for c in channels for cmd in CHANNEL]+[(1000,0,None),(STATUS_CMD,None,None)]

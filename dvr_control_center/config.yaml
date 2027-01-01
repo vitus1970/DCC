@@ -1,5 +1,5 @@
 name: DVR Control Center
-version: "1.5.0"
+version: "1.5.1"
 slug: dvr_control_center
 description: Lokaler DVR-Liveplayer und Wiedergabe ohne Cloud
 arch:

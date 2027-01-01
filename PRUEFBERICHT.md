@@ -15,3 +15,7 @@
 - Kein automatischer Zeit-Schreibdienst; keine Schreibfunktionen für Aufnahme, Netzwerk, HDD oder Kameraeinstellungen.
 
 Nur gezielte Praxistests aus TESTPROTOKOLL.md oder Testprotokoll.html; kein erneuter Langzeittest.
+
+## Ergänzung 2027-01-01
+- DCC 1.5.0: 9 Praxistests OK; tatsächliche Sommerzeitumschaltung noch offen. NTP-Intervall erfolgreich geändert und zurückgesetzt; NTP-Serverwechsel nur als Vorschau geprüft.
+- DCC 1.5.1: 26 fokussierte Python-Tests (einschließlich der Prüfung aller vier HTML-Titel) und vier JavaScript-Testskripte bestanden; Praxistest: vier Browser-Tabs öffnen und Namen kontrollieren.

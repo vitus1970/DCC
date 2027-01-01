@@ -1,6 +1,6 @@
 """One shared header and UI baseline for all DCC pages."""
 from html import escape
-VERSION = '1.5.0'
+VERSION = '1.5.1'
 NAV = (('/', 'Liveansicht'), ('/playback', 'Wiedergabe'), ('/monitor', 'Systemmonitor'), ('/configuration', 'Konfiguration'))
 CSS = """
 :root{color-scheme:dark;--dcc-bg:#10151d;--dcc-panel:#19212c;--dcc-control:#303c4c;--dcc-border:#344154;--dcc-text:#e8edf5;--dcc-muted:#aab8ca;--dcc-active:#285487}

@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.5.1 – 2027-01-01
+- Eindeutige Browser-Tab-Titel „DCC Liveansicht“ und „DCC Wiedergabe“, analog zu Systemmonitor und Konfiguration.
+- Sonstige Funktionen unverändert; gezielter Tab-Test genügt.
+- DCC 1.5.0: 9 Praxistests OK, tatsächliche Sommerzeitumschaltung weiterhin offen.
+
 ## 1.5.0 – 2027-01-01
 - Einheitliche Scrollbar-Reserve für alle Hauptseiten.
 - Datum und Uhrzeit: Pi-Zeit (Europe/Berlin), NTP-Intervall/Server, GMT+1/+2, bekannte Sommerzeitprofile.

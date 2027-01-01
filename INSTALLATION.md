@@ -1,4 +1,4 @@
-# DCC 1.5.0 – Home Assistant OS (Raspberry Pi 5)
+# DCC 1.5.1 – Home Assistant OS (Raspberry Pi 5)
 
 ## Installation und zukünftige Updates über GitHub
 
@@ -6,7 +6,7 @@ Repository: `https://github.com/vitus1970/DCC`
 
 1. **Einstellungen → Apps (je nach HA-Version Add-ons) → App-Store** öffnen.
 2. Im Menü oben rechts **Repositories** wählen; Repository-URL hinzufügen. Alternativ [Repository hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fvitus1970%2FDCC).
-3. **DVR Control Center (DCC)** im Store suchen und die App **DVR Control Center** (1.5.0, aarch64) aus diesem Repository installieren.
+3. **DVR Control Center (DCC)** im Store suchen und die App **DVR Control Center** (1.5.1, aarch64) aus diesem Repository installieren.
 4. App-Optionen konfigurieren, speichern, starten und Log/Weboberfläche prüfen.
 
 Der Supervisor klont das Repository und baut das Image auf dem Pi. Es ist kein separates ZIP nötig; Internetzugriff wird bei der Installation bzw. beim Update benötigt, nicht zur lokalen Nutzung von DCC. Nach der einmaligen Migration werden neue Versionen mit erhöhter Versionsnummer über die HA-App-Store-Updatefunktion angeboten. Die Repository-URL unverändert lassen. Keine automatische Aktualisierung während der Testphase.
@@ -27,7 +27,7 @@ Die lokale App besitzt die ID `local_dvr_control_center`. Die neue App erhält e
 1. Bestehende DCC 1.3.1 sichern; vorherige ZIP behalten.
 2. DCC-App stoppen.
 3. ZIP entpacken und den vollständigen Ordner **dvr_control_center** in der bereits funktionierenden Samba-Freigabe **local_apps** in den bisherigen gleichnamigen App-Ordner kopieren/ersetzen. Keine zweite App anlegen, nicht deinstallieren, /data nicht löschen.
-4. App-Store aktualisieren (Menü → nach Updates suchen), DCC 1.5.0 aktualisieren bzw. neu erstellen, falls angezeigt.
+4. App-Store aktualisieren (Menü → nach Updates suchen), DCC 1.5.1 aktualisieren bzw. neu erstellen, falls angezeigt.
 5. App starten, Log kontrollieren und bisherige HTTP-Adresse öffnen. Bei Bedarf Browser hart neu laden.
 6. Testprotokoll.html lokal öffnen oder TESTPROTOKOLL.md verwenden.
 
@@ -61,7 +61,7 @@ Live: 4/8-Übersicht startet in SD, Einzelansicht in HD. Profil je Kamera manuel
 - Konfiguration → Datum und Uhrzeit → Zeitdaten lesen. NTP-Intervall (24 h/7 Tage), Server (DNS oder IPv4), Zeitzone (GMT+1/+2) oder Sommerzeit (bekannte Kandidaten-/Originalregel) einzeln auswählen. Änderung prüfen, Vorschau bestätigen. Zeitzone und DST nur Dez.–Feb.; NTP-Server und Intervall nur GMT+1 bei plausibler Uhrzeit. Unbekannte Ausgangswerte, abgelaufene Vorschau oder aktive Live-/Archiv-/Exportaufträge verhindern das Schreiben.
 - Alle DCC-Web-Anmeldungen dürfen diese Funktionen nutzen; nur vertrauenswürdiges LAN/VPN. Vor Änderung wichtige Aufnahmen sichern. Eine Zeitkorrektur kann zu doppelten Zeitstempeln führen. Keine direkte Uhrzeitsetzung, keine automatische Wiederholung. Bei unklarer Rücklesung nur neu lesen. Protokoll lokal in /data/dcc_time_audit.json (letzte 100 Ereignisse, keine Servernamen oder Zugangsdaten).
 - IPC-Zeitsynchronisation nicht auslesbar; keine Schreibfunktion. Alle übrigen Receiver-Parameter weiterhin schreibgeschützt. Kameranamen/Reihenfolge bleiben lokal.
-- Upgrade 1.4.0 → 1.5.0 ohne Änderung von Slug, Port, HA-Optionen oder Layout-Datei.
+- Upgrade 1.4.0 → 1.5.x ohne Änderung von Slug, Port, HA-Optionen oder Layout-Datei.
 
 ## MP4-Export separat (unveränderte Originalqualität)
 - Aufnahme wählen, Start/Ende in Sekunden ab Aufnahmebeginn (Endsekunde inkl.), maximal 120 s. Standard erste 120 s oder ganze kurze Aufnahme. Export ist stets Originalcodec/Originalauflösung ohne Neukodierung, unabhängig vom Player-Profil.

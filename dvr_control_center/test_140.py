@@ -35,6 +35,16 @@ class ConfigurationTests(unittest.TestCase):
             self.assertEqual(p.count(b'class="dcc-nav"'),1)
             self.assertIn(b'Konfiguration</a>',p)
             self.assertNotIn(b'>Kameras</a>',p)
+    def test_browser_titles(self):
+        for page, title in (
+            (dcc.PAGE, "DCC Liveansicht"),
+            (dcc.ARCHIVE_PAGE, "DCC Wiedergabe"),
+            (dcc.MONITOR, "DCC Systemmonitor"),
+            (dcc.SETTINGS, "DCC Konfiguration"),
+        ):
+            self.assertEqual(page.count(b"<title>"), 1)
+            self.assertIn(f"<title>{title}</title>".encode(), page)
+
     def test_authenticated_read_busy_and_layout(self):
         args=SimpleNamespace(host='test',user='test',password='test',jpeg=False)
         pool=dcc.StreamPool(args,{0:'Kamera 1',1:'Kamera 2'})

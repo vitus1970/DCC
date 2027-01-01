@@ -14,3 +14,6 @@ Kein erneuter Langzeittest. Status: OK / FEHLER / OFFEN. Vor Schreibtests wichti
 10. Tatsächliche Sommerzeitumschaltung später beobachten (OFFEN); kein künstliches Verstellen der Uhr.
 
 Hinweis: Ein realer Serverwechsel ist optional und noch nicht bestätigt; Test 8 ist absichtlich nur Vorschau. Die tatsächliche saisonale Umschaltung und Persistenz über Receiver-Neustart sind nicht Bestandteil dieses Kurztests.
+
+## Kurztest 1.5.1
+Update installieren, alle vier Hauptseiten in separaten Tabs öffnen: DCC Liveansicht, DCC Wiedergabe, DCC Systemmonitor, DCC Konfiguration. Keine Wiederholung der neun bestandenen Tests nötig.

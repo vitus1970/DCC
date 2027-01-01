@@ -87,4 +87,8 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
 ## DCC 1.5.0
 - Schreibdiagnose V3.1: 7/8 Praxistests OK, tatsächliche Sommerzeitumschaltung zurückgestellt. ACK 0 und zwei Rückleseprüfungen, unabhängiger Lesetest, Zeitabweichung unter wenigen Sekunden.
 - Zeitkonfiguration in die App integriert; nur bekannte NTP-/DST-Schemata, separate Einzeländerungen, Vorschau und Bestätigung, Schreibprotokoll; keine IPC- oder Systemzeitsetter. Desktop-Scrollbar vereinheitlicht.
-- Gezielter Hardwaretest offen. Sommerzeitumschaltung später lesend beobachten; Aufnahme-/Netzwerk-/Festplatten- und IPC-Änderungen erst nach eigener Validierung.
+- Gezielter Hardwaretest: 9 OK, 0 Fehler, 1 offen (Sommerzeitumschaltung). Sommerzeitumschaltung später lesend beobachten; Aufnahme-/Netzwerk-/Festplatten- und IPC-Änderungen erst nach eigener Validierung.
+
+## DCC 1.5.1
+- Browser-Tab-Titel für Liveansicht und Wiedergabe vereinheitlicht; keine funktionalen Änderungen am Receiver oder Streaming.
+- Nächster Entwicklungsbereich: kamerabezogene Konfiguration und Aufnahmezeitpläne nach separater Protokollvalidierung.
