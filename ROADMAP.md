@@ -49,3 +49,13 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
   Freigabe und Rücklesen; keine automatischen Änderungen im Add-on.
 - Erst nach Praxistest: reversible Einzelwertänderung, dann kontrollierte
   Zeitzonen-/Sommerzeit-/NTP-Korrekturen. Keine Langzeitregression vorgesehen.
+
+## Schreibdiagnose V2
+- V1 am Receiver: identischer NTP-Datensatz bestätigt (ACK 0, Rücklesen
+  unverändert, keine auffällige Zeitabweichungsänderung).
+- Originalclient: NTP-Intervallwerte 86400 und 604800 Sekunden belegt.
+- [Schreibdiagnose V2](diagnostics/write-v2/README.md): 24 h → 7 Tage → 24 h,
+  getrennte Sitzungen, exakt ein Schreibversuch je Schritt, keine automatischen
+  Schreibwiederholungen. 15 Offline-Tests bestanden; Praxistest offen.
+- Zeit-/Zeitzonen-/Sommerzeit-Änderung bleibt für die nächste Diagnosestufe
+  gesperrt. DCC 1.4.0 unverändert.
