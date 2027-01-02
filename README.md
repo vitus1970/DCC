@@ -9,6 +9,8 @@ DCC 1.5.1 vereinheitlicht die Browser-Tab-Titel. DCC 1.5.0 ist am realen Receive
 - [Gezieltes Testprotokoll](TESTPROTOKOLL.md)
 - [Offline-Prüfbericht der Version 1.5.0](PRUEFBERICHT.md)
 - [Entwicklungsplan und Protokollstand](ROADMAP.md)
+- [Schreibdiagnose V4.3 – Keine Aufnahme und Live-Parallelbetrieb](diagnostics/write-v4.3/README.md)
+- [IPC-Kodierungsdiagnose V1.0 – native Streamparameter](diagnostics/ipc-v1/README.md)
 - [Schreibdiagnose V4.1 – Nachaufzeichnungsdauer](diagnostics/write-v4.1/README.md)
 - [Schreibdiagnose V4.2 – Einzelnes Wochenplanfeld](diagnostics/write-v4.2/README.md)
 - [Schreibdiagnose V4.0 – Aufnahmeplanung](diagnostics/write-v4/README.md)
