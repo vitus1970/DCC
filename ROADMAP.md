@@ -111,6 +111,17 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
 - Nur Kanal 1, delay_time 10 → 20 → 10 s, getrennte Bestätigungen;
   Wiederherstellung nur mit erfolgreichem B-Bericht, bekanntem Zustand.
   Alle übrigen Felder und Kanäle werden gegen die erwarteten Werte geprüft.
-- 23 Offline-Tests bestanden. Reale Übernahme und Wirkung offen.
-  Danach Wochenraster-Codes validieren und Ereigniseinstellungen separat
-  untersuchen. DCC 1.5.1 unverändert.
+- 23 Offline-Tests und 7/7 Praxistests bestanden: 10 → 20 → 10 s,
+  beide ACK 0, alle vier Originalpläne wiederhergestellt (A = D).
+  Menüvergleich und Abbruch bestätigt; tatsächliche resultierende
+  Aufzeichnungsdauer nicht separat gemessen. DCC 1.5.1 unverändert.
+
+
+## Schreibdiagnose V4.2 – Wochenplan
+- Originalclient: Normalaufnahme (01) durch UI-Handler und
+  Rasterzuordnung belegt. Nur Kanal 1, Sonntag 12–13 Uhr, 02 → 01 → 02;
+  alle anderen 671 Rasterfelder unverändert.
+- 30 Offline-Tests bestanden. Reale Firmware-Übernahme, Menüvergleich
+  und Wiederherstellung offen. Kein Langzeittest erforderlich.
+- Nach erfolgreicher V4.2: Aufnahmeplanung in DCC 1.6.0 integrieren,
+  weitere Ereignis-/Alarmcodes und Aufzeichnungsoptionen separat validieren.
