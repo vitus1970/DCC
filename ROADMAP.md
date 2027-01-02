@@ -125,3 +125,11 @@ Raspberry Pi 5 mit HAOS bleibt primäre Zielhardware; Receiver als alternative L
   und Wiederherstellung offen. Kein Langzeittest erforderlich.
 - Nach erfolgreicher V4.2: Aufnahmeplanung in DCC 1.6.0 integrieren,
   weitere Ereignis-/Alarmcodes und Aufzeichnungsoptionen separat validieren.
+
+
+## Schreibdiagnose V4.3 und IPC V1.0
+- V4.2: 7/7 Praxistests OK, Originalpläne wiederhergestellt.
+- V4.3: Code 00 (Keine Aufnahme), Kanal 1, Sonntag 12–13 Uhr, 02 → 00 → 02; Receiver-Uhr geprüft, Liveübersicht bewusst geöffnet; 34 Offline-Tests bestanden. Reale Firmware-Übernahme und Parallelbetrieb offen.
+- IPC-Kodierungsseite lokal ausgegraut: keine Konfigurationsschreibversuche. IPC V1.0 untersucht Getter 1026 sowie bekannte Stream-/Qualitätsdaten und tatsächliche Quellauflösung, Codec, FPS, Videonutzdatenrate und Keyframe-Abstände. 8 Offline-Tests bestanden.
+- Entwicklungsgrundsatz: Keine pauschalen Restriktionen. DCC-lokale Einstellungen unabhängig von laufenden Streams; Receiver-Schreibschutz nur bei nachgewiesenem Konflikt oder begründetem Risiko, schrittweise gezielt validieren. Aufnahmeplanung während Live zunächst V4.3 testen, Archivzugriffe getrennt prüfen.
+- DCC 1.6.0: alle drei Aufnahmearten nach erfolgreicher V4.3 integrieren. Später: Hell/Dunkel/Auto (Systempräferenz), einheitlich auf allen Seiten. Kein Langzeittest nötig.
